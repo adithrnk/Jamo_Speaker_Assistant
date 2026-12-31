@@ -9,6 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Jamo" />
   <title>Jamo — Smart Speaker &amp; Voice Assistant</title>
   <link rel="manifest" href="./manifest.json" />
+  <script src="./config.js"></script>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1903,6 +1904,66 @@
       .clock-pill span { display: none; }
       .clock-pill { padding: 8px 11px; }
     }
+
+    /* Inbuilt Cloud Backend Card */
+    .inbuilt-status-banner {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.14), rgba(56, 189, 248, 0.10));
+      border: 1px solid rgba(34, 197, 94, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .inbuilt-status-banner.offline {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(250, 45, 72, 0.09));
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+    .inbuilt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .inbuilt-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-secondary);
+    }
+    .inbuilt-chip.ok {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.38);
+      color: #4ADE80;
+    }
+    .pin-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+    }
+    .override-details summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 14px 22px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .override-details summary::-webkit-details-marker { display: none; }
+    .override-details[open] summary {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
   </style>
 </head>
 <body>
@@ -1926,13 +1987,16 @@
         </svg>
       </div>
       <div>
-        <h2 class="welcome-title">Jamo Speaker 2.1</h2>
+        <h2 class="welcome-title">Jamo Speaker 3.0</h2>
         <p class="welcome-sub">നിങ്ങളുടെ പേഴ്സണൽ മ്യൂസിക് &amp; ക്ലോൺഡ് വോയിസ് AI അസിസ്റ്റന്റ്. ആഡിയോയും മൈക്കും ആക്ടിവേറ്റ് ചെയ്യാൻ താഴെ ടാപ്പ് ചെയ്യുക.</p>
       </div>
       <div class="welcome-pills">
-        <span class="welcome-pill">Cloned Voice API</span>
+        <span class="welcome-pill">Inbuilt Cloud API</span>
         <span class="welcome-pill">Auto Mood Engine</span>
         <span class="welcome-pill">Malayalam &amp; English</span>
+      </div>
+      <div id="welcomePinWrap" style="display:none; width:100%;">
+        <input type="password" inputmode="numeric" class="text-input" id="welcomePinInput" placeholder="Enter Jamo PIN to unlock inbuilt API" style="width:100%; text-align:center; letter-spacing:0.25em; font-weight:700;" />
       </div>
       <button class="btn-primary-cta" id="startJamoBtn" type="button">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
@@ -1983,7 +2047,7 @@
         </div>
         <div class="brand-text">
           <h1>Jamo</h1>
-          <span>Speaker Assistant 2.1</span>
+          <span>Inbuilt Edition 3.0</span>
         </div>
       </div>
 
@@ -2265,7 +2329,7 @@
               </h3>
               <p>Select MP3, M4A, WAV, or FLAC songs directly from your iPad, iPhone, or computer storage.</p>
               <div class="input-row">
-                <input type="file" id="localAudioInput" accept="audio/*" multiple hidden />
+                <input type="file" id="localAudioInput" accept=".mp3,.m4a,.wav,.aac,.ogg,.flac,audio/*" multiple hidden />
                 <button class="btn-secondary-sm" id="pickLocalAudioBtn" type="button" style="width:100%;">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
                   <span>Choose Audio Files</span>
@@ -2351,12 +2415,65 @@
               </div>
             </div>
 
-            <!-- SECTION 1 (PRIMARY): JAMO'S CLONED VOICE (API + AUTO MOOD) -->
+            <!-- SECTION 0 (PRIMARY): INBUILT CLOUD BACKEND & PERMANENT VOICE ASSETS -->
+            <div class="settings-section highlight-voice" id="inbuiltBackendSection">
+              <div class="settings-sec-head">
+                <h3>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                  <span>Inbuilt Cloud API &amp; Audio (Zero Cache Loss)</span>
+                </h3>
+                <span id="inbuiltMasterBadge" style="color:#FBBF24; font-weight:700;">Checking config.js...</span>
+              </div>
+
+              <div class="setting-col">
+                <div class="inbuilt-status-banner offline" id="inbuiltStatusBanner">
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-size:14.5px; font-weight:800;" id="inbuiltStatusTitle">Cloudflare Worker not linked yet</div>
+                    <div style="font-size:12.5px; color:var(--text-secondary); margin-top:3px;" id="inbuiltStatusDesc">Paste your free Cloudflare Worker URL in config.js once — API keys &amp; audio stay permanent even after clearing browser cache.</div>
+                    <div class="inbuilt-chips">
+                      <span class="inbuilt-chip" id="chipWorker">Worker: Not set</span>
+                      <span class="inbuilt-chip" id="chipGemini">Gemini Mind: --</span>
+                      <span class="inbuilt-chip" id="chipVoice">Cloned Voice: --</span>
+                      <span class="inbuilt-chip" id="chipAudio">Inbuilt Audio: Checking</span>
+                    </div>
+                  </div>
+                  <div class="vp-actions">
+                    <button class="btn-accent-sm" id="testInbuiltVoiceBtn" type="button">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      <span>Test Jamo Voice</span>
+                    </button>
+                    <button class="btn-secondary-sm" id="recheckInbuiltBtn" type="button">Recheck</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="setting-col">
+                <div class="field-grid">
+                  <div>
+                    <label class="field-label" for="workerUrlOverride">Cloudflare Worker URL (Auto-loaded from config.js)</label>
+                    <input type="url" class="text-input" id="workerUrlOverride" placeholder="https://jamo-api.yourname.workers.dev" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="appPinInput">Optional Security PIN (if APP_PIN is set in Cloudflare)</label>
+                    <input type="password" inputmode="numeric" class="text-input" id="appPinInput" placeholder="Leave blank if no PIN" style="width:100%;" />
+                  </div>
+                </div>
+                <div class="vp-actions">
+                  <button class="btn-secondary-sm" id="saveWorkerOverrideBtn" type="button">Connect Worker URL</button>
+                  <button class="btn-secondary-sm" id="playInbuiltJamoClipBtn" type="button" style="display:none;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Play Inbuilt jamo-voice.mp3</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 1 (MANUAL OVERRIDE): DIRECT CLONED VOICE API -->
             <div class="settings-section highlight-voice" id="clonedVoiceSection">
               <div class="settings-sec-head">
                 <h3>
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FA2D48" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-                  <span>ജാമോയുടെ ശബ്ദം (Jamo's Cloned Voice API)</span>
+                  <span>Direct Browser API Override (Optional Fallback)</span>
                 </h3>
                 <span id="clonedVoiceStatusLabel" style="color:#FBBF24; font-weight:700;">Not Connected</span>
               </div>
@@ -2454,7 +2571,7 @@
                 <div>
                   <label class="field-label">Reference Voice Sample (Girlfriend's Single Audio Clip)</label>
                   <div class="vp-actions">
-                    <input type="file" id="refVoiceFileInput" accept="audio/*" hidden />
+                    <input type="file" id="refVoiceFileInput" accept=".mp3,.m4a,.wav,.aac,.ogg,.flac,audio/*" hidden />
                     <button class="btn-secondary-sm" id="uploadRefVoiceBtn" type="button">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                       <span>Upload Reference Clip</span>
@@ -2612,7 +2729,7 @@
                     <span id="recordVpText">Record My Voice (4s)</span>
                   </button>
 
-                  <input type="file" id="uploadVpInput" accept="audio/*" hidden />
+                  <input type="file" id="uploadVpInput" accept=".mp3,.m4a,.wav,.aac,.ogg,.flac,audio/*" hidden />
                   <button class="btn-secondary-sm" id="uploadVpBtn" type="button">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     <span>Upload My Sample</span>
@@ -2747,6 +2864,9 @@
   <script>
     (() => {
       'use strict';
+      const CFG = window.JAMO_CONFIG || {};
+      const normUrl = (u) => String(u || '').trim().replace(/\/+$/, '');
+
 
       // ============================================================
       // 1. EDITORIAL SVG COVER ART GENERATOR
@@ -2954,10 +3074,15 @@
         favorites: new Set(JSON.parse(localStorage.getItem('jamo_favs') || '[]')),
         activeMood: 'all',
         eqPreset: localStorage.getItem('jamo_eq') || 'balanced',
-        lang: localStorage.getItem('jamo_lang') || 'ml-IN',
-        speakerName: localStorage.getItem('jamo_speaker_name') || 'Adith',
+        lang: localStorage.getItem('jamo_lang') || CFG.DEFAULT_LANG || 'ml-IN',
+        workerUrl: normUrl(localStorage.getItem('jamo_worker_override') || CFG.WORKER_URL || ''),
+        appPin: sessionStorage.getItem('jamo_pin') || localStorage.getItem('jamo_pin') || '',
+        inbuiltHealth: { connected: false, geminiReady: false, voiceReady: false, voiceProvider: 'browser', pinProtected: false },
+        inbuiltJamoAudioReady: false,
+        inbuiltVpAudioReady: false,
+        speakerName: localStorage.getItem('jamo_speaker_name') || CFG.SPEAKER_NAME || 'Adith',
         geminiKey: localStorage.getItem('jamo_gemini_key') || '',
-        jamoMood: localStorage.getItem('jamo_mood') || 'romantic',
+        jamoMood: localStorage.getItem('jamo_mood') || CFG.DEFAULT_MOOD || 'romantic',
         vpLock: localStorage.getItem('jamo_vp_lock') !== 'false',
         ambientEnabled: localStorage.getItem('jamo_ambient') !== 'false',
         nightDim: localStorage.getItem('jamo_night_dim') === 'true',
@@ -2967,7 +3092,7 @@
           elApiKey: savedVoiceCfg.elApiKey || '',
           elVoiceId: savedVoiceCfg.elVoiceId || '',
           elModelId: savedVoiceCfg.elModelId || 'eleven_multilingual_v2',
-          jamoPersonaName: savedVoiceCfg.jamoPersonaName || 'Jamo',
+          jamoPersonaName: savedVoiceCfg.jamoPersonaName || CFG.JAMO_NAME || 'Jamo',
           fishApiKey: savedVoiceCfg.fishApiKey || '',
           fishRefId: savedVoiceCfg.fishRefId || '',
           fishEndpoint: savedVoiceCfg.fishEndpoint || 'https://api.fish.audio/v1/tts',
@@ -3047,7 +3172,7 @@
 
       function jumpToClonedVoiceSetup() {
         switchView('settings');
-        setTimeout(() => $('clonedVoiceSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+        setTimeout(() => $('inbuiltBackendSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
       }
 
       $('miniOpenPlayer').addEventListener('click', () => switchView('player'));
@@ -3076,6 +3201,14 @@
       let started = false;
       function handleStartJamo() {
         if (started) return;
+        if (CFG.REQUIRE_PIN && $('welcomePinInput')) {
+          const enteredPin = $('welcomePinInput').value.trim();
+          if (enteredPin) {
+            state.appPin = enteredPin;
+            localStorage.setItem('jamo_pin', enteredPin);
+            if ($('appPinInput')) $('appPinInput').value = enteredPin;
+          }
+        }
         started = true;
         $('welcomeOverlay').classList.add('hidden');
 
@@ -3765,6 +3898,11 @@
       // 13. CLONED VOICE API ENGINE (ELEVENLABS / FISH AUDIO / CUSTOM GPU / BROWSER)
       // ============================================================
       function getVoiceEngineSummary() {
+        if (state.workerUrl && state.inbuiltHealth.connected && state.inbuiltHealth.voiceReady) {
+          const p = state.inbuiltHealth.voiceProvider || 'cloud';
+          const pretty = p === 'elevenlabs' ? 'ElevenLabs' : (p === 'fishaudio' ? 'Fish Audio' : 'Cloud GPU');
+          return { connected: true, label: `Inbuilt ${pretty} Cloned Voice`, short: `Inbuilt ${pretty}` };
+        }
         const cfg = state.voiceCfg;
         if (cfg.provider === 'elevenlabs' && cfg.elApiKey && cfg.elVoiceId) {
           return { connected: true, label: 'ElevenLabs Cloned Voice', short: 'ElevenLabs API' };
@@ -3776,6 +3914,157 @@
           return { connected: true, label: 'Custom GPU Cloned Voice', short: 'Free GPU API' };
         }
         return { connected: false, label: 'Browser Voice (Fallback)', short: 'Browser TTS' };
+      }
+
+      async function checkInbuiltBackend(notify = false) {
+        const banner = $('inbuiltStatusBanner');
+        const wUrl = state.workerUrl;
+        if ($('workerUrlOverride')) $('workerUrlOverride').value = wUrl;
+        if ($('appPinInput')) $('appPinInput').value = state.appPin;
+
+        if (!wUrl) {
+          state.inbuiltHealth = { connected: false, geminiReady: false, voiceReady: false, voiceProvider: 'browser', pinProtected: false };
+          banner.classList.add('offline');
+          $('inbuiltMasterBadge').textContent = 'Add WORKER_URL in config.js';
+          $('inbuiltMasterBadge').style.color = '#FBBF24';
+          $('inbuiltStatusTitle').textContent = 'Inbuilt Cloudflare Worker not linked yet';
+          $('inbuiltStatusDesc').textContent = 'Deploy cloudflare-worker/worker.js once on Cloudflare (Free) and paste its URL into config.js — keys stay inbuilt forever.';
+          $('chipWorker').textContent = 'Worker: Not set';
+          $('chipWorker').className = 'inbuilt-chip';
+          $('chipGemini').textContent = 'Gemini Mind: ' + (state.geminiKey ? 'Local Key' : 'Not set');
+          $('chipGemini').className = 'inbuilt-chip' + (state.geminiKey ? ' ok' : '');
+          $('chipVoice').textContent = 'Cloned Voice: Fallback';
+          $('chipVoice').className = 'inbuilt-chip';
+          renderVoiceEngineStatusUI();
+          return;
+        }
+
+        try {
+          const res = await fetch(wUrl + '/api/health', { method: 'GET' });
+          const data = await res.json();
+          if (res.ok && data && data.ok) {
+            state.inbuiltHealth = {
+              connected: true,
+              geminiReady: !!data.geminiReady,
+              voiceReady: !!data.voiceReady,
+              voiceProvider: data.voiceProvider || 'browser',
+              pinProtected: !!data.pinProtected
+            };
+            banner.classList.remove('offline');
+            $('inbuiltMasterBadge').textContent = 'Inbuilt Backend Live';
+            $('inbuiltMasterBadge').style.color = '#4ADE80';
+            $('inbuiltStatusTitle').textContent = 'Inbuilt Cloudflare Worker Connected';
+            $('inbuiltStatusDesc').textContent = 'API keys run securely in Cloudflare background. Clearing browser cache will never erase your setup.';
+            $('chipWorker').textContent = 'Worker: Online';
+            $('chipWorker').className = 'inbuilt-chip ok';
+            $('chipGemini').textContent = data.geminiReady ? 'Gemini Mind: Inbuilt OK' : 'Gemini Mind: Add Secret';
+            $('chipGemini').className = 'inbuilt-chip' + (data.geminiReady ? ' ok' : '');
+            $('chipVoice').textContent = data.voiceReady ? (`Cloned Voice: ${data.voiceProvider}`) : 'Cloned Voice: Add Secret';
+            $('chipVoice').className = 'inbuilt-chip' + (data.voiceReady ? ' ok' : '');
+            if (notify) showToast('Inbuilt Cloud Backend Connected!');
+          } else {
+            throw new Error('Health check failed');
+          }
+        } catch (_) {
+          state.inbuiltHealth.connected = false;
+          banner.classList.add('offline');
+          $('inbuiltMasterBadge').textContent = 'Worker Unreachable';
+          $('inbuiltMasterBadge').style.color = '#FB7185';
+          $('inbuiltStatusTitle').textContent = 'Could not reach Worker URL';
+          $('inbuiltStatusDesc').textContent = 'Verify your Cloudflare Worker URL in config.js or check internet connection.';
+          $('chipWorker').textContent = 'Worker: Offline';
+          $('chipWorker').className = 'inbuilt-chip';
+          if (notify) showToast('Could not connect to Cloudflare Worker');
+        }
+        renderVoiceEngineStatusUI();
+      }
+
+      async function loadInbuiltAudioAssets() {
+        const jamoUrl = CFG.INBUILT_JAMO_VOICE_URL;
+        const vpUrl = CFG.INBUILT_MY_VOICEPRINT_URL;
+        let foundCount = 0;
+
+        // 1. Check inbuilt girlfriend reference voice (assets/jamo-voice.mp3)
+        if (jamoUrl) {
+          try {
+            const r = await fetch(jamoUrl, { method: 'HEAD' });
+            if (r.ok) {
+              state.inbuiltJamoAudioReady = true;
+              foundCount++;
+              $('playInbuiltJamoClipBtn').style.display = 'inline-flex';
+              $('refVoiceMeta').textContent = 'Inbuilt Repo Asset: ' + jamoUrl;
+            }
+          } catch (_) {}
+        }
+
+        // 2. Auto-load inbuilt owner voiceprint (assets/my-voiceprint.mp3) if present
+        if (vpUrl) {
+          try {
+            const r = await fetch(vpUrl);
+            if (r.ok) {
+              const ct = r.headers.get('content-type') || '';
+              if (ct.includes('audio') || ct.includes('octet-stream') || vpUrl.match(/\.(mp3|wav|m4a|ogg)$/i)) {
+                state.inbuiltVpAudioReady = true;
+                foundCount++;
+                const arrBuf = await r.arrayBuffer();
+                let peaks = Array.from({ length: 64 }, (_, i) => 0.25 + 0.55 * Math.abs(Math.sin(i * 0.28)));
+                try {
+                  const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
+                  const decoded = await tempCtx.decodeAudioData(arrBuf.slice(0));
+                  peaks = extractPeaksFromBuffer(decoded);
+                  tempCtx.close().catch(() => {});
+                } catch (_) {}
+
+                if (!state.voiceprint) {
+                  state.voiceprint = {
+                    speaker: state.speakerName,
+                    method: 'Inbuilt Repo Asset',
+                    savedAt: 'Permanent (GitHub)',
+                    peaks: peaks,
+                    audioDataUrl: vpUrl
+                  };
+                  renderVoiceprintUI();
+                }
+              }
+            }
+          } catch (_) {}
+        }
+
+        $('chipAudio').textContent = foundCount > 0
+          ? `Inbuilt Audio: ${foundCount}/2 Loaded`
+          : 'Inbuilt Audio: Drop in /assets/';
+        $('chipAudio').className = 'inbuilt-chip' + (foundCount > 0 ? ' ok' : '');
+      }
+
+      async function speakViaInbuiltWorker(text) {
+        const headers = { 'Content-Type': 'application/json' };
+        if (state.appPin) headers['X-Jamo-Pin'] = state.appPin;
+
+        const absRefUrl = state.inbuiltJamoAudioReady && CFG.INBUILT_JAMO_VOICE_URL
+          ? new URL(CFG.INBUILT_JAMO_VOICE_URL, window.location.href).href
+          : null;
+
+        const res = await fetch(state.workerUrl + '/api/tts', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            text,
+            mood: state.jamoMood,
+            autoMood: state.voiceCfg.autoMoodVoice !== false,
+            refAudioUrl: absRefUrl
+          })
+        });
+
+        if (!res.ok) {
+          let errMsg = `Worker TTS (${res.status})`;
+          try {
+            const j = await res.json();
+            if (j && j.error) errMsg = j.error;
+          } catch (_) {}
+          throw new Error(errMsg);
+        }
+        const blob = await res.blob();
+        await playAudioBlob(blob);
       }
 
       function renderVoiceEngineStatusUI() {
@@ -4049,6 +4338,11 @@
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
 
         try {
+          if (state.workerUrl && state.inbuiltHealth.connected && state.inbuiltHealth.voiceReady) {
+            $('orbStatusTitle').textContent = 'Generating voice...';
+            await speakViaInbuiltWorker(cleanText);
+            return;
+          }
           if (cfg.provider === 'elevenlabs' && cfg.elApiKey && cfg.elVoiceId) {
             $('orbStatusTitle').textContent = 'Generating voice...';
             await speakViaElevenLabs(cleanText, moodObj);
@@ -4262,7 +4556,7 @@
         } else if (/(standby|clock mode|display mode|ക്ലോക്ക്)/.test(lower)) {
           openStandby();
           reply = isMl ? 'സ്മാർട്ട് ഡിസ്പ്ലേ മോഡ് ഓണാക്കി.' : 'Opening Smart Display mode.';
-        } else if (state.geminiKey) {
+        } else if ((state.workerUrl && state.inbuiltHealth.connected && state.inbuiltHealth.geminiReady) || state.geminiKey) {
           $('orbStatusSub').textContent = 'Thinking...';
           reply = await queryGemini(text);
         } else {
@@ -4281,11 +4575,35 @@
         try {
           const moodObj = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
           const persona = state.voiceCfg.jamoPersonaName || 'Jamo';
-          const sysPrompt = `Your name is ${persona}. You are talking to ${state.speakerName}. ${moodObj.prompt} Never use bullet points, emojis, or markdown asterisks because your reply will be spoken out loud.`;
 
           state.chatHistory.push({ role: 'user', parts: [{ text: prompt }] });
           if (state.chatHistory.length > 10) state.chatHistory = state.chatHistory.slice(-10);
 
+          // Priority 1: Inbuilt Cloudflare Worker (/api/chat)
+          if (state.workerUrl && state.inbuiltHealth.connected && state.inbuiltHealth.geminiReady) {
+            const headers = { 'Content-Type': 'application/json' };
+            if (state.appPin) headers['X-Jamo-Pin'] = state.appPin;
+
+            const wRes = await fetch(state.workerUrl + '/api/chat', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                mood: state.jamoMood,
+                speakerName: state.speakerName,
+                persona,
+                history: state.chatHistory
+              })
+            });
+            const wData = await wRes.json();
+            if (wRes.ok && wData && wData.reply) {
+              state.chatHistory.push({ role: 'model', parts: [{ text: wData.reply }] });
+              return wData.reply;
+            }
+            return wData?.error || 'Inbuilt backend returned an error. Check Cloudflare Worker Secrets or PIN.';
+          }
+
+          // Priority 2: Direct browser Gemini Key fallback
+          const sysPrompt = `Your name is ${persona}. You are talking to ${state.speakerName}. ${moodObj.prompt} Never use bullet points, emojis, or markdown asterisks because your reply will be spoken out loud.`;
           const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
           const res = await fetch(url, {
             method: 'POST',
@@ -4302,9 +4620,9 @@
             state.chatHistory.push({ role: 'model', parts: [{ text: clean }] });
             return clean;
           }
-          return 'Gemini API key error. Please check your key in Settings.';
+          return 'Gemini API key error. Please check your key in Settings or Cloudflare Secrets.';
         } catch (_) {
-          return 'Network error while reaching Gemini. Try again shortly.';
+          return 'Network error while reaching AI backend. Try again shortly.';
         }
       }
 
@@ -4659,6 +4977,48 @@
       renderAllTrackUI();
       renderVoiceprintUI();
       applyEqPreset(state.eqPreset, false);
+
+      // ============================================================
+      // 19. INBUILT BACKEND & ASSET CONTROLS (v3.0)
+      // ============================================================
+      if (CFG.REQUIRE_PIN && $('welcomePinWrap')) {
+        $('welcomePinWrap').style.display = 'block';
+        if (state.appPin && $('welcomePinInput')) $('welcomePinInput').value = state.appPin;
+      }
+
+      $('saveWorkerOverrideBtn').addEventListener('click', () => {
+        const u = normUrl($('workerUrlOverride').value);
+        const p = $('appPinInput').value.trim();
+        state.workerUrl = u;
+        state.appPin = p;
+        if (u) localStorage.setItem('jamo_worker_override', u);
+        else localStorage.removeItem('jamo_worker_override');
+        if (p) localStorage.setItem('jamo_pin', p);
+        else localStorage.removeItem('jamo_pin');
+        checkInbuiltBackend(true);
+      });
+
+      $('recheckInbuiltBtn').addEventListener('click', () => {
+        checkInbuiltBackend(true);
+        loadInbuiltAudioAssets();
+      });
+
+      $('testInbuiltVoiceBtn').addEventListener('click', () => {
+        const moodObj = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
+        showToast(`Testing Jamo in ${moodObj.label} mood...`);
+        speakReply(moodObj.testMl);
+      });
+
+      $('playInbuiltJamoClipBtn').addEventListener('click', () => {
+        if (!CFG.INBUILT_JAMO_VOICE_URL) return;
+        if (refAudioPlayer) refAudioPlayer.pause();
+        refAudioPlayer = new Audio(CFG.INBUILT_JAMO_VOICE_URL);
+        refAudioPlayer.play().catch(() => showToast('Could not play inbuilt jamo-voice.mp3'));
+      });
+
+      // Boot Inbuilt Cloudflare Worker Health + Inbuilt Repo Audio Assets
+      checkInbuiltBackend(false);
+      loadInbuiltAudioAssets();
     })();
   </script>
 </body>

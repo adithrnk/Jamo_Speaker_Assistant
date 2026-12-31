@@ -1,7 +1,8 @@
-const CACHE_NAME = 'jamo-speaker-v2.1';
+const CACHE_NAME = 'jamo-speaker-v3.0';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './config.js',
   './manifest.json',
   './icon.svg'
 ];
