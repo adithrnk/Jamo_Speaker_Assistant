@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Jamo" />
-  <title>Jamo — Smart Speaker &amp; Music Assistant</title>
+  <title>Jamo — Smart Speaker &amp; Voice Assistant</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -36,7 +36,7 @@
       --radius-md: 16px;
       --radius-lg: 22px;
       --radius-xl: 28px;
-      --sidebar-w: 248px;
+      --sidebar-w: 252px;
       --miniplayer-h: 76px;
       --tabbar-h: 64px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -73,7 +73,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    button, input, select {
+    button, input, select, textarea {
       font-family: inherit;
       color: inherit;
     }
@@ -122,7 +122,7 @@
       background: var(--ambient-2);
     }
 
-    /* Launch Welcome Overlay (Never Blocks / Smooth Dismiss) */
+    /* Launch Welcome Overlay */
     .welcome-overlay {
       position: fixed;
       inset: 0;
@@ -148,7 +148,7 @@
       max-width: 420px;
       padding: 36px 30px;
       border-radius: var(--radius-xl);
-      background: rgba(24, 24, 32, 0.82);
+      background: rgba(24, 24, 32, 0.84);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
       text-align: center;
@@ -236,7 +236,7 @@
       padding-top: var(--safe-top);
     }
 
-    /* Desktop / iPad Left Sidebar (Apple Music + Spotify Style) */
+    /* Left Sidebar */
     .sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
@@ -248,7 +248,7 @@
       display: flex;
       flex-direction: column;
       padding: 22px 14px calc(var(--miniplayer-h) + 18px);
-      gap: 22px;
+      gap: 20px;
       z-index: 20;
     }
 
@@ -343,7 +343,7 @@
       border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .speaker-status-line {
@@ -385,6 +385,9 @@
       gap: 8px;
       font-size: 12px;
       color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Main Content Viewport */
@@ -397,7 +400,7 @@
       position: relative;
     }
 
-    /* Top Header Bar (YouTube Music / Apple Music Style) */
+    /* Top Header Bar */
     .topbar {
       height: 68px;
       flex-shrink: 0;
@@ -508,15 +511,10 @@
       transition: background 0.18s ease, transform 0.15s ease;
     }
 
-    .icon-circle-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
+    .icon-circle-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .icon-circle-btn:active { transform: scale(0.94); }
 
-    .icon-circle-btn:active {
-      transform: scale(0.94);
-    }
-
-    /* Scrollable Views Container */
+    /* Scrollable Views */
     .views-scroll {
       flex: 1;
       overflow-y: auto;
@@ -525,10 +523,7 @@
       scroll-behavior: smooth;
     }
 
-    .views-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-
+    .views-scroll::-webkit-scrollbar { width: 6px; }
     .views-scroll::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
@@ -539,16 +534,14 @@
       animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .view-panel.active {
-      display: block;
-    }
+    .view-panel.active { display: block; }
 
     @keyframes fadeSlideIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* HOME VIEW — Apple Music / YouTube Music / Spotify */
+    /* HOME VIEW */
     .greeting-header {
       display: flex;
       align-items: flex-end;
@@ -579,7 +572,6 @@
       margin-bottom: 22px;
       scrollbar-width: none;
     }
-
     .mood-chips::-webkit-scrollbar { display: none; }
 
     .mood-chip {
@@ -605,7 +597,6 @@
       border-color: #F5F5F7;
     }
 
-    /* Featured Spotlight Hero */
     .hero-card {
       position: relative;
       border-radius: var(--radius-xl);
@@ -694,7 +685,6 @@
       gap: 8px;
       transition: transform 0.16s ease, filter 0.16s ease;
     }
-
     .btn-pill-white:hover { filter: brightness(0.94); }
     .btn-pill-white:active { transform: scale(0.96); }
 
@@ -711,11 +701,9 @@
       gap: 8px;
       transition: background 0.16s ease, transform 0.16s ease;
     }
-
     .btn-pill-glass:hover { background: rgba(255, 255, 255, 0.16); }
     .btn-pill-glass:active { transform: scale(0.96); }
 
-    /* Section Headers */
     .section-head {
       display: flex;
       align-items: center;
@@ -738,13 +726,12 @@
       border: 1px solid var(--border-subtle);
       transition: all 0.18s ease;
     }
-
     .section-link:hover {
       color: var(--text-primary);
       background: rgba(255, 255, 255, 0.08);
     }
 
-    /* YouTube Music Style Quick Picks Grid */
+    /* Quick Picks */
     .quick-picks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -760,7 +747,7 @@
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid transparent;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      transition: background 0.18s ease, border-color 0.18s ease;
       cursor: pointer;
     }
 
@@ -796,9 +783,7 @@
     }
 
     .track-row:hover .thumb-overlay,
-    .track-row.playing .thumb-overlay {
-      opacity: 1;
-    }
+    .track-row.playing .thumb-overlay { opacity: 1; }
 
     .eq-bars {
       display: inline-flex;
@@ -813,25 +798,17 @@
       border-radius: 2px;
       animation: eqBounce 0.85s ease-in-out infinite alternate;
     }
-
     .eq-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
     .eq-bars span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
     .eq-bars span:nth-child(3) { height: 9px; animation-delay: 0.4s; }
-
-    .eq-bars.paused span {
-      animation: none;
-      height: 5px;
-    }
+    .eq-bars.paused span { animation: none; height: 5px; }
 
     @keyframes eqBounce {
       0% { height: 4px; }
       100% { height: 16px; }
     }
 
-    .track-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .track-info { flex: 1; min-width: 0; }
 
     .track-title {
       font-size: 14.5px;
@@ -841,10 +818,7 @@
       text-overflow: ellipsis;
       margin-bottom: 2px;
     }
-
-    .track-row.playing .track-title {
-      color: #FF5E7E;
-    }
+    .track-row.playing .track-title { color: #FF5E7E; }
 
     .track-sub {
       font-size: 12.5px;
@@ -861,7 +835,7 @@
       margin-left: 6px;
     }
 
-    /* Spotify / Apple Music Horizontal Album Shelf */
+    /* Album Shelf */
     .album-shelf {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -935,10 +909,10 @@
       text-overflow: ellipsis;
     }
 
-    /* Quick Smart Speaker Actions */
+    /* Smart Tiles */
     .smart-tiles {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
@@ -969,21 +943,12 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: var(--text-primary);
     }
 
-    .smart-tile h4 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
+    .smart-tile h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .smart-tile p { font-size: 12px; color: var(--text-secondary); }
 
-    .smart-tile p {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    /* NOW PLAYING VIEW — Apple Music Full Stage */
+    /* NOW PLAYING VIEW */
     .np-layout {
       display: grid;
       grid-template-columns: minmax(280px, 400px) 1fr;
@@ -1029,11 +994,7 @@
       padding: 4px 10px;
     }
 
-    #musicVizCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    #musicVizCanvas { width: 100%; height: 100%; display: block; }
 
     .np-controls-column {
       display: flex;
@@ -1079,12 +1040,7 @@
       letter-spacing: 0.03em;
     }
 
-    /* Progress Scrubber */
-    .scrubber-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .scrubber-wrap { display: flex; flex-direction: column; gap: 8px; }
 
     .range-slider {
       -webkit-appearance: none;
@@ -1107,10 +1063,7 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
       transition: transform 0.15s ease;
     }
-
-    .range-slider:hover::-webkit-slider-thumb {
-      transform: scale(1.18);
-    }
+    .range-slider:hover::-webkit-slider-thumb { transform: scale(1.18); }
 
     .time-row {
       display: flex;
@@ -1121,7 +1074,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Main Transport Buttons */
     .transport-row {
       display: flex;
       align-items: center;
@@ -1140,15 +1092,8 @@
       color: var(--text-secondary);
       transition: color 0.18s ease, background 0.18s ease, transform 0.15s ease;
     }
-
-    .t-btn:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .t-btn.active {
-      color: var(--accent);
-    }
+    .t-btn:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.08); }
+    .t-btn.active { color: var(--accent); }
 
     .t-btn.play-main {
       width: 68px;
@@ -1157,16 +1102,8 @@
       color: #0B0B0F;
       box-shadow: 0 12px 30px rgba(255, 255, 255, 0.18);
     }
-
-    .t-btn.play-main:hover {
-      transform: scale(1.05);
-      background: #FFFFFF;
-      color: #0B0B0F;
-    }
-
-    .t-btn.play-main:active {
-      transform: scale(0.95);
-    }
+    .t-btn.play-main:hover { transform: scale(1.05); background: #FFFFFF; color: #0B0B0F; }
+    .t-btn.play-main:active { transform: scale(0.95); }
 
     .volume-row {
       display: flex;
@@ -1176,7 +1113,6 @@
       color: var(--text-secondary);
     }
 
-    /* Lyrics / Vibe Info Card */
     .vibe-card {
       padding: 18px 20px;
       border-radius: var(--radius-lg);
@@ -1199,18 +1135,9 @@
       color: var(--text-muted);
     }
 
-    .vibe-lyrics {
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--text-secondary);
-    }
+    .vibe-lyrics { font-size: 15px; line-height: 1.65; color: var(--text-secondary); }
+    .vibe-lyrics strong { color: var(--text-primary); font-weight: 700; }
 
-    .vibe-lyrics strong {
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-
-    /* YouTube Container (Clean Card inside Now Playing when YT track plays) */
     .yt-player-shell {
       display: none;
       width: 100%;
@@ -1221,12 +1148,9 @@
       aspect-ratio: 16 / 9;
       background: #000;
     }
+    .yt-player-shell.visible { display: block; }
 
-    .yt-player-shell.visible {
-      display: block;
-    }
-
-    /* LIBRARY & QUEUE VIEW */
+    /* LIBRARY VIEW */
     .import-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -1252,16 +1176,9 @@
       gap: 9px;
     }
 
-    .import-card p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
+    .import-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
 
-    .input-row {
-      display: flex;
-      gap: 8px;
-    }
+    .input-row { display: flex; gap: 8px; }
 
     .text-input {
       flex: 1;
@@ -1269,17 +1186,14 @@
       height: 42px;
       padding: 0 14px;
       border-radius: 12px;
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(0, 0, 0, 0.34);
       border: 1px solid var(--border-subtle);
       font-size: 13.5px;
       color: var(--text-primary);
       outline: none;
       transition: border-color 0.18s ease;
     }
-
-    .text-input:focus {
-      border-color: rgba(255, 255, 255, 0.28);
-    }
+    .text-input:focus { border-color: rgba(255, 255, 255, 0.28); }
 
     .btn-accent-sm {
       height: 42px;
@@ -1296,7 +1210,6 @@
       white-space: nowrap;
       transition: filter 0.16s ease, transform 0.15s ease;
     }
-
     .btn-accent-sm:hover { filter: brightness(1.08); }
     .btn-accent-sm:active { transform: scale(0.96); }
 
@@ -1316,14 +1229,9 @@
       white-space: nowrap;
       transition: background 0.16s ease;
     }
-
     .btn-secondary-sm:hover { background: rgba(255, 255, 255, 0.14); }
 
-    .queue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .queue-list { display: flex; flex-direction: column; gap: 8px; }
 
     .source-tag {
       font-size: 10.5px;
@@ -1334,35 +1242,57 @@
       color: var(--text-secondary);
       text-transform: uppercase;
     }
-
     .source-tag.yt { background: rgba(255, 0, 51, 0.18); color: #FF6B81; }
     .source-tag.local { background: rgba(34, 197, 94, 0.16); color: #4ADE80; }
 
-    /* ASSISTANT VIEW — Alexa / Siri Modern Experience */
+    /* ASSISTANT VIEW — Cloned Voice & Mood Engine */
     .assistant-wrap {
       max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .orb-stage {
-      padding: 30px 20px 24px;
+      padding: 26px 20px 22px;
       border-radius: var(--radius-xl);
       background: rgba(255, 255, 255, 0.038);
       border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       text-align: center;
     }
 
+    .voice-engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .voice-engine-pill:hover { background: rgba(255, 255, 255, 0.12); color: #FFF; }
+    .voice-engine-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+    .voice-engine-pill .dot.fallback { background: #FBBF24; }
+
     .voice-orb-btn {
       position: relative;
-      width: 132px;
-      height: 132px;
+      width: 128px;
+      height: 128px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -1383,8 +1313,8 @@
 
     .orb-core {
       position: relative;
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 30%, #FF6B8A, #FA2D48 45%, #5B21B6 95%);
       box-shadow: inset 0 2px 14px rgba(255, 255, 255, 0.38), 0 14px 36px rgba(250, 45, 72, 0.36);
@@ -1395,34 +1325,48 @@
       transition: transform 0.2s ease;
     }
 
-    .voice-orb-btn.listening .orb-aura {
-      opacity: 0.92;
-      animation: spinSlow 2.6s linear infinite;
-    }
-
-    .voice-orb-btn.listening .orb-core {
-      transform: scale(1.06);
-    }
-
+    .voice-orb-btn.listening .orb-aura { opacity: 0.92; animation: spinSlow 2.6s linear infinite; }
+    .voice-orb-btn.listening .orb-core { transform: scale(1.06); }
     .voice-orb-btn.speaking .orb-aura {
-      opacity: 0.85;
-      background: conic-gradient(from 0deg, #38BDF8, #818CF8, #C084FC, #38BDF8);
+      opacity: 0.92;
+      background: conic-gradient(from 0deg, #FB7185, #F472B6, #C084FC, #38BDF8, #FB7185);
+      animation: spinSlow 2.2s linear infinite;
     }
 
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .orb-status-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .orb-status-sub { font-size: 13.5px; color: var(--text-secondary); max-width: 480px; line-height: 1.5; }
+
+    /* Mood Selector Bar in Assistant */
+    .assistant-mood-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid var(--border-subtle);
     }
 
-    .orb-status-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .orb-status-sub {
-      font-size: 13.5px;
+    .am-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--text-secondary);
-      max-width: 460px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .am-btn:hover { color: #FFF; background: rgba(255, 255, 255, 0.08); }
+    .am-btn.active {
+      background: linear-gradient(135deg, #FA2D48, #EC4899);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(250, 45, 72, 0.35);
     }
 
     .command-chips {
@@ -1442,11 +1386,7 @@
       color: var(--text-secondary);
       transition: all 0.16s ease;
     }
-
-    .cmd-chip:hover {
-      background: rgba(255, 255, 255, 0.13);
-      color: var(--text-primary);
-    }
+    .cmd-chip:hover { background: rgba(255, 255, 255, 0.13); color: var(--text-primary); }
 
     .chat-card {
       border-radius: var(--radius-lg);
@@ -1458,7 +1398,7 @@
     }
 
     .chat-messages {
-      max-height: 320px;
+      max-height: 300px;
       overflow-y: auto;
       padding: 18px;
       display: flex;
@@ -1490,9 +1430,12 @@
 
     .chat-msg-meta {
       font-size: 11px;
-      opacity: 0.7;
+      opacity: 0.72;
       margin-bottom: 4px;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .chat-composer {
@@ -1503,7 +1446,6 @@
       background: rgba(0, 0, 0, 0.18);
     }
 
-    /* Active Timer Banner */
     .timer-banner {
       display: none;
       align-items: center;
@@ -1513,22 +1455,16 @@
       background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(250, 45, 72, 0.16));
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
-
     .timer-banner.visible { display: flex; }
+    .timer-clock { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-    .timer-clock {
-      font-size: 22px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* SETTINGS VIEW — Clean Apple / Spotify Preferences */
+    /* SETTINGS VIEW */
     .settings-wrap {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
 
     .settings-section {
@@ -1538,13 +1474,19 @@
       overflow: hidden;
     }
 
+    .settings-section.highlight-voice {
+      border-color: rgba(250, 45, 72, 0.34);
+      background: linear-gradient(160deg, rgba(250, 45, 72, 0.075), rgba(255, 255, 255, 0.035) 55%);
+    }
+
     .settings-sec-head {
       padding: 18px 22px 14px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .settings-sec-head h3 {
@@ -1568,20 +1510,87 @@
       gap: 16px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
-
     .setting-row:last-child { border-bottom: none; }
 
-    .setting-info h4 {
-      font-size: 14.5px;
-      font-weight: 600;
-      margin-bottom: 3px;
+    .setting-col {
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .setting-col:last-child { border-bottom: none; }
+
+    .setting-info h4 { font-size: 14.5px; font-weight: 600; margin-bottom: 3px; }
+    .setting-info p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
 
-    .setting-info p {
-      font-size: 12.5px;
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-secondary);
-      line-height: 1.4;
+      margin-bottom: 6px;
     }
+
+    /* Provider Selector Pills */
+    .provider-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .provider-tab {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .provider-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .provider-tab.active {
+      background: rgba(250, 45, 72, 0.16);
+      border-color: rgba(250, 45, 72, 0.55);
+    }
+
+    .provider-tab strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 2px;
+    }
+
+    .provider-tab small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .provider-panel { display: none; flex-direction: column; gap: 12px; }
+    .provider-panel.active { display: flex; }
+
+    .helper-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .helper-box strong { color: var(--text-primary); }
 
     /* Apple iOS Switch */
     .ios-switch {
@@ -1590,13 +1599,7 @@
       height: 28px;
       flex-shrink: 0;
     }
-
-    .ios-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
     .ios-slider {
       position: absolute;
       inset: 0;
@@ -1605,7 +1608,6 @@
       transition: background 0.22s ease;
       cursor: pointer;
     }
-
     .ios-slider::before {
       content: "";
       position: absolute;
@@ -1618,28 +1620,22 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .ios-switch input:checked + .ios-slider {
-      background: #22C55E;
-    }
-
-    .ios-switch input:checked + .ios-slider::before {
-      transform: translateX(20px);
-    }
+    .ios-switch input:checked + .ios-slider { background: #22C55E; }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(20px); }
 
     .select-clean {
-      height: 38px;
+      height: 40px;
       padding: 0 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--border-subtle);
       font-size: 13px;
       font-weight: 600;
       outline: none;
-      max-width: 220px;
+      max-width: 240px;
     }
 
-    /* Voiceprint Enrollment Card inside Settings */
+    /* Voiceprint Enrollment Card */
     .vp-panel {
       padding: 20px 22px;
       display: flex;
@@ -1666,7 +1662,6 @@
       font-size: 13px;
       font-weight: 700;
     }
-
     .vp-badge.enrolled { color: #4ADE80; }
     .vp-badge.empty { color: #FBBF24; }
 
@@ -1677,31 +1672,16 @@
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid var(--border-subtle);
       overflow: hidden;
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    #vpCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    #vpCanvas { width: 100%; height: 100%; display: block; }
 
-    .vp-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .vp-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* EQ Pills */
-    .eq-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    .eq-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .eq-pill {
       padding: 7px 14px;
       border-radius: 999px;
@@ -1712,14 +1692,9 @@
       color: var(--text-secondary);
       transition: all 0.16s ease;
     }
+    .eq-pill.active { background: var(--accent); border-color: var(--accent); color: #FFF; }
 
-    .eq-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFF;
-    }
-
-    /* Persistent Bottom Mini Player (Spotify / Apple Music Dock) */
+    /* Persistent Bottom Mini Player */
     .mini-player {
       position: fixed;
       left: calc(var(--sidebar-w) + 16px);
@@ -1777,10 +1752,7 @@
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
     }
 
-    .mini-meta {
-      min-width: 0;
-    }
-
+    .mini-meta { min-width: 0; }
     .mini-title {
       font-size: 14px;
       font-weight: 700;
@@ -1788,7 +1760,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .mini-artist {
       font-size: 12px;
       color: var(--text-secondary);
@@ -1797,12 +1768,7 @@
       text-overflow: ellipsis;
     }
 
-    .mini-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .mini-controls { display: flex; align-items: center; gap: 8px; }
     .mini-btn {
       width: 38px;
       height: 38px;
@@ -1813,16 +1779,9 @@
       color: var(--text-primary);
       transition: background 0.16s ease, transform 0.15s ease;
     }
-
     .mini-btn:hover { background: rgba(255, 255, 255, 0.1); }
     .mini-btn:active { transform: scale(0.92); }
-
-    .mini-btn.play {
-      width: 42px;
-      height: 42px;
-      background: #FFFFFF;
-      color: #0B0B0F;
-    }
+    .mini-btn.play { width: 42px; height: 42px; background: #FFFFFF; color: #0B0B0F; }
 
     /* Mobile Bottom Tab Bar */
     .mobile-tabbar {
@@ -1854,11 +1813,10 @@
       padding: 6px 10px;
       min-width: 60px;
     }
-
     .m-tab.active { color: var(--accent); }
     .m-tab svg { width: 21px; height: 21px; }
 
-    /* Ambient Echo Show / Apple StandBy Fullscreen Clock Overlay */
+    /* Ambient StandBy Clock Overlay */
     .standby-overlay {
       position: fixed;
       inset: 0;
@@ -1875,12 +1833,7 @@
       pointer-events: none;
       transition: opacity 0.4s ease, visibility 0.4s ease;
     }
-
-    .standby-overlay.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
+    .standby-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .standby-time {
       font-size: clamp(64px, 14vw, 132px);
@@ -1889,13 +1842,7 @@
       line-height: 1;
       font-variant-numeric: tabular-nums;
     }
-
-    .standby-date {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
+    .standby-date { font-size: 18px; font-weight: 600; color: var(--text-secondary); }
     .standby-now {
       display: flex;
       align-items: center;
@@ -1906,13 +1853,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(20px);
     }
-
-    .standby-now img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
+    .standby-now img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
 
     /* Toast Notification */
     .toast {
@@ -1937,13 +1878,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    /* Responsive Breakpoints */
     @media (max-width: 920px) {
       .sidebar { display: none; }
       .mobile-tabbar { display: flex; }
@@ -1959,17 +1895,9 @@
         padding: 0 12px 0 9px;
       }
       .mini-art { width: 44px; height: 44px; }
-      .hero-card {
-        grid-template-columns: 1fr;
-        text-align: left;
-        padding: 20px;
-        gap: 16px;
-      }
+      .hero-card { grid-template-columns: 1fr; text-align: left; padding: 20px; gap: 16px; }
       .hero-art { width: 120px; height: 120px; }
-      .np-layout {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
+      .np-layout { grid-template-columns: 1fr; gap: 24px; }
       .np-artwork { max-width: 300px; }
       .transport-row, .volume-row { max-width: 100%; }
       .clock-pill span { display: none; }
@@ -1985,7 +1913,7 @@
     <div class="ambient-orb ambient-orb-2" id="ambientOrb2"></div>
   </div>
 
-  <!-- Clean Launch Welcome Overlay -->
+  <!-- Launch Welcome Overlay -->
   <div class="welcome-overlay" id="welcomeOverlay">
     <div class="welcome-card">
       <div class="welcome-logo">
@@ -1998,12 +1926,12 @@
         </svg>
       </div>
       <div>
-        <h2 class="welcome-title">Jamo Speaker</h2>
-        <p class="welcome-sub">നിങ്ങളുടെ സ്മാർട്ട് മ്യൂസിക് &amp; വോയിസ് അസിസ്റ്റന്റ്. ആഡിയോയും മൈക്കും ആക്ടിവേറ്റ് ചെയ്യാൻ താഴെ ടാപ്പ് ചെയ്യുക.</p>
+        <h2 class="welcome-title">Jamo Speaker 2.1</h2>
+        <p class="welcome-sub">നിങ്ങളുടെ പേഴ്സണൽ മ്യൂസിക് &amp; ക്ലോൺഡ് വോയിസ് AI അസിസ്റ്റന്റ്. ആഡിയോയും മൈക്കും ആക്ടിവേറ്റ് ചെയ്യാൻ താഴെ ടാപ്പ് ചെയ്യുക.</p>
       </div>
       <div class="welcome-pills">
-        <span class="welcome-pill">Apple / YT Music UI</span>
-        <span class="welcome-pill">Voiceprint Lock</span>
+        <span class="welcome-pill">Cloned Voice API</span>
+        <span class="welcome-pill">Auto Mood Engine</span>
         <span class="welcome-pill">Malayalam &amp; English</span>
       </div>
       <button class="btn-primary-cta" id="startJamoBtn" type="button">
@@ -2020,8 +1948,8 @@
     <div class="standby-now">
       <img id="standbyArt" src="" alt="Album artwork" />
       <div style="text-align:left; min-width:0; max-width:220px;">
-        <div id="standbyTrack" style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Midnight Kuttanad Lo-Fi</div>
-        <div id="standbyArtist" style="font-size:12px; color:#A1A1AA;">Jamo Originals</div>
+        <div id="standbyTrack" style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Monsoon Dusk</div>
+        <div id="standbyArtist" style="font-size:12px; color:#A1A1AA;">Jamo Acoustic Studio</div>
       </div>
       <button class="mini-btn play" id="standbyPlayBtn" aria-label="Play or Pause" style="margin-left:6px;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -2055,7 +1983,7 @@
         </div>
         <div class="brand-text">
           <h1>Jamo</h1>
-          <span>Speaker Assistant 2.0</span>
+          <span>Speaker Assistant 2.1</span>
         </div>
       </div>
 
@@ -2080,10 +2008,10 @@
       </div>
 
       <div class="nav-group">
-        <div class="nav-label">Speaker</div>
+        <div class="nav-label">Voice &amp; Speaker</div>
         <button class="nav-btn" data-view="settings" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-          <span>Settings &amp; Voiceprint</span>
+          <span>Settings &amp; Cloned Voice</span>
         </button>
       </div>
 
@@ -2093,10 +2021,14 @@
             <span class="status-dot" id="sidebarStatusDot"></span>
             <span id="sidebarStatusText">Speaker Ready</span>
           </span>
-          <span style="font-size:11px; color:var(--text-muted);" id="sidebarEqBadge">Balanced</span>
+          <span style="font-size:11px; color:var(--text-muted);" id="sidebarMoodBadge">Romantic</span>
         </div>
         <div class="vp-mini-chip">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FA2D48" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          <span id="sidebarVoiceEngineText">Voice: Browser TTS</span>
+        </div>
+        <div class="vp-mini-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
           <span id="sidebarVpText">Voiceprint: Not set</span>
         </div>
       </div>
@@ -2119,7 +2051,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             <span id="headerClock">12:00 PM</span>
           </button>
-          <button class="icon-circle-btn" id="quickSettingsBtn" type="button" title="Settings &amp; Voiceprint" aria-label="Settings">
+          <button class="icon-circle-btn" id="quickSettingsBtn" type="button" title="Cloned Voice Setup" aria-label="Cloned Voice Setup">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
           </button>
         </div>
@@ -2133,7 +2065,7 @@
           <div class="greeting-header">
             <div>
               <h2 class="greeting-title" id="greetingTitle">Good Afternoon</h2>
-              <p class="greeting-sub" id="greetingSub">Curated soundscapes, your music library, and Jamo voice controls.</p>
+              <p class="greeting-sub" id="greetingSub">Curated soundscapes, your music library, and Jamo cloned voice assistant.</p>
             </div>
           </div>
 
@@ -2156,7 +2088,7 @@
                 Featured on Jamo Speaker
               </span>
               <h3 class="hero-title" id="heroTitle">Monsoon Dusk — Acoustic Lo-Fi</h3>
-              <p class="hero-desc" id="heroDesc">Warm analog chords and gentle acoustic textures tuned for smart speaker playback. Play instantly or add your own YouTube &amp; local audio tracks.</p>
+              <p class="hero-desc" id="heroDesc">Warm analog chords tuned for smart speaker playback. Play instantly or add your own YouTube &amp; local audio tracks.</p>
               <div class="hero-actions">
                 <button class="btn-pill-white" id="heroPlayBtn" type="button">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -2170,14 +2102,14 @@
             </div>
           </div>
 
-          <!-- Quick Picks (YouTube Music Style) -->
+          <!-- Quick Picks -->
           <div class="section-head">
             <h2>Quick Picks</h2>
             <button class="section-link" data-jump="library" type="button">Open Queue</button>
           </div>
           <div class="quick-picks-grid" id="quickPicksGrid"></div>
 
-          <!-- Curated Mixes (Apple Music / Spotify Card Grid) -->
+          <!-- Curated Mixes -->
           <div class="section-head">
             <h2>Made for Your Space</h2>
             <button class="section-link" data-jump="player" type="button">Full Player</button>
@@ -2186,25 +2118,25 @@
 
           <!-- Smart Speaker Quick Tiles -->
           <div class="section-head">
-            <h2>Smart Speaker Controls</h2>
+            <h2>Smart Speaker &amp; Voice Setup</h2>
           </div>
           <div class="smart-tiles">
-            <button class="smart-tile" id="tileVoiceprint" type="button">
+            <button class="smart-tile" id="tileClonedVoice" type="button">
               <div class="smart-tile-icon" style="color:#FA2D48;">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              </div>
+              <div>
+                <h4>ജാമോയുടെ ശബ്ദം (Cloned Voice)</h4>
+                <p id="tileClonedVoiceSub">Connect Voice API &amp; Mood</p>
+              </div>
+            </button>
+            <button class="smart-tile" id="tileVoiceprint" type="button">
+              <div class="smart-tile-icon" style="color:#A855F7;">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
               </div>
               <div>
                 <h4>എന്റെ വോയ്‌സ്‌പ്രിന്റ്</h4>
                 <p id="tileVpSub">Enroll or manage voice</p>
-              </div>
-            </button>
-            <button class="smart-tile" id="tileStandby" type="button">
-              <div class="smart-tile-icon" style="color:#A855F7;">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 8v4l2.5 1.5"/></svg>
-              </div>
-              <div>
-                <h4>Smart Display Mode</h4>
-                <p>Echo Show / StandBy clock</p>
               </div>
             </button>
             <button class="smart-tile" id="tileAddMusic" type="button">
@@ -2216,19 +2148,19 @@
                 <p>Local files or YT links</p>
               </div>
             </button>
-            <button class="smart-tile" id="tileTimer" type="button">
+            <button class="smart-tile" id="tileStandby" type="button">
               <div class="smart-tile-icon" style="color:#38BDF8;">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 8v4l2.5 1.5"/></svg>
               </div>
               <div>
-                <h4>5-Min Quick Timer</h4>
-                <p>Tap to start or ask Jamo</p>
+                <h4>Smart Display Mode</h4>
+                <p>Echo Show / StandBy clock</p>
               </div>
             </button>
           </div>
         </section>
 
-        <!-- VIEW 2: NOW PLAYING (APPLE MUSIC FULL EXPERIENCE) -->
+        <!-- VIEW 2: NOW PLAYING -->
         <section class="view-panel" id="view-player">
           <div class="np-layout">
             <div class="np-art-column">
@@ -2259,7 +2191,6 @@
                 </button>
               </div>
 
-              <!-- Scrubber -->
               <div class="scrubber-wrap">
                 <input type="range" class="range-slider" id="seekSlider" min="0" max="100" value="0" step="0.5" aria-label="Seek position" />
                 <div class="time-row">
@@ -2268,7 +2199,6 @@
                 </div>
               </div>
 
-              <!-- Transport Controls -->
               <div class="transport-row">
                 <button class="t-btn" id="shuffleBtn" type="button" title="Shuffle" aria-label="Shuffle">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
@@ -2287,14 +2217,12 @@
                 </button>
               </div>
 
-              <!-- Volume -->
               <div class="volume-row">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
                 <input type="range" class="range-slider" id="volumeSlider" min="0" max="100" value="80" aria-label="Volume" />
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               </div>
 
-              <!-- Ambient Notes / Voice Status Card -->
               <div class="vibe-card">
                 <div class="vibe-card-head">
                   <span>Soundscape &amp; Mood Note</span>
@@ -2318,7 +2246,6 @@
           </div>
 
           <div class="import-grid">
-            <!-- YouTube Link Adder -->
             <div class="import-card">
               <h3>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FA2D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
@@ -2331,7 +2258,6 @@
               </div>
             </div>
 
-            <!-- Local Audio File Importer -->
             <div class="import-card">
               <h3>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -2354,10 +2280,9 @@
           <div class="queue-list" id="queueList"></div>
         </section>
 
-        <!-- VIEW 4: VOICE ASSISTANT -->
+        <!-- VIEW 4: VOICE ASSISTANT (WITH DYNAMIC MOOD ENGINE) -->
         <section class="view-panel" id="view-assistant">
           <div class="assistant-wrap">
-            <!-- Active Timer Banner -->
             <div class="timer-banner" id="timerBanner">
               <div style="display:flex; align-items:center; gap:12px;">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>
@@ -2369,85 +2294,261 @@
               <button class="btn-secondary-sm" id="cancelTimerBtn" type="button" style="height:36px;">Cancel</button>
             </div>
 
-            <!-- Acoustic Orb Stage -->
             <div class="orb-stage">
+              <button class="voice-engine-pill" id="assistantVoicePill" type="button" title="Configure Jamo's Cloned Voice">
+                <span class="dot fallback" id="assistantVoiceDot"></span>
+                <span id="assistantVoicePillText">Voice: Browser TTS · Tap to connect Cloned Voice</span>
+              </button>
+
               <button class="voice-orb-btn" id="voiceOrbBtn" type="button" aria-label="Activate Jamo Voice">
                 <div class="orb-aura" id="orbAura"></div>
                 <div class="orb-core" id="orbCore">
                   <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
                 </div>
               </button>
+
               <div>
                 <h2 class="orb-status-title" id="orbStatusTitle">Hi, I'm Jamo</h2>
-                <p class="orb-status-sub" id="orbStatusSub">Tap the orb to speak in Malayalam or English. Control music, set timers, or ask anything.</p>
+                <p class="orb-status-sub" id="orbStatusSub">Select a mood below and tap the orb to talk in Malayalam or English.</p>
               </div>
+
+              <!-- Dynamic Jamo Mood Selector -->
+              <div class="assistant-mood-bar" id="assistantMoodBar">
+                <button class="am-btn active" data-jamo-mood="romantic" type="button">Romantic</button>
+                <button class="am-btn" data-jamo-mood="caring" type="button">Caring</button>
+                <button class="am-btn" data-jamo-mood="playful" type="button">Playful</button>
+                <button class="am-btn" data-jamo-mood="calm" type="button">Calm</button>
+                <button class="am-btn" data-jamo-mood="normal" type="button">Normal</button>
+              </div>
+
               <div class="command-chips">
-                <button class="cmd-chip" data-cmd="Play music" type="button">Play music</button>
+                <button class="cmd-chip" data-cmd="ഹായ് ജാമോ, സുഖമാണോ?" type="button">ഹായ് ജാമോ, സുഖമാണോ?</button>
+                <button class="cmd-chip" data-cmd="എനിക്ക് വേണ്ടി ഒരു പാട്ട് പ്ലേ ചെയ്യൂ" type="button">പാട്ട് പ്ലേ ചെയ്യൂ</button>
                 <button class="cmd-chip" data-cmd="Next song" type="button">Next song</button>
                 <button class="cmd-chip" data-cmd="Set timer 5 minutes" type="button">Timer 5 min</button>
                 <button class="cmd-chip" data-cmd="സമയം എത്രയായി?" type="button">സമയം എത്രയായി?</button>
-                <button class="cmd-chip" data-cmd="Volume up" type="button">Volume up</button>
                 <button class="cmd-chip" data-cmd="Pause music" type="button">Pause</button>
               </div>
             </div>
 
-            <!-- Conversation Feed -->
             <div class="chat-card">
               <div class="chat-messages" id="chatMessages"></div>
               <form class="chat-composer" id="chatForm">
-                <input type="text" class="text-input" id="chatInput" placeholder="Type a command or question for Jamo..." autocomplete="off" />
+                <input type="text" class="text-input" id="chatInput" placeholder="മലയാളത്തിലോ ഇംഗ്ലീഷിലോ ജാമോയോട് സംസാരിക്കൂ..." autocomplete="off" />
                 <button class="btn-accent-sm" type="submit">Send</button>
               </form>
             </div>
           </div>
         </section>
 
-        <!-- VIEW 5: SETTINGS & VOICEPRINT -->
+        <!-- VIEW 5: SETTINGS, CLONED VOICE & VOICEPRINT -->
         <section class="view-panel" id="view-settings">
           <div class="settings-wrap">
             <div class="greeting-header" style="margin-bottom:0;">
               <div>
-                <h2 class="greeting-title">Settings</h2>
-                <p class="greeting-sub">Customize Jamo Speaker power, audio EQ, voice assistant, and your personal voiceprint.</p>
+                <h2 class="greeting-title">Settings &amp; Voice</h2>
+                <p class="greeting-sub">Set up Jamo's Cloned Voice API, AI Mind (Gemini), Mood tuning, and your personal Voiceprint.</p>
               </div>
             </div>
 
-            <!-- Section 1: Connected Power & Assistant -->
+            <!-- SECTION 1 (PRIMARY): JAMO'S CLONED VOICE (API + AUTO MOOD) -->
+            <div class="settings-section highlight-voice" id="clonedVoiceSection">
+              <div class="settings-sec-head">
+                <h3>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FA2D48" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                  <span>ജാമോയുടെ ശബ്ദം (Jamo's Cloned Voice API)</span>
+                </h3>
+                <span id="clonedVoiceStatusLabel" style="color:#FBBF24; font-weight:700;">Not Connected</span>
+              </div>
+
+              <div class="setting-col">
+                <div class="setting-info">
+                  <h4>1. Choose Voice Engine (വോയിസ് API തിരഞ്ഞെടുക്കുക)</h4>
+                  <p>Upload your girlfriend's single voice sample once on ElevenLabs, Fish Audio, or a Free GPU server. Jamo automatically speaks in Romantic, Caring, Playful, or Calm moods using that one voice.</p>
+                </div>
+
+                <div class="provider-tabs" id="providerTabs">
+                  <button class="provider-tab" data-provider="elevenlabs" type="button">
+                    <strong>ElevenLabs API</strong>
+                    <small>Best quality + Auto Mood</small>
+                  </button>
+                  <button class="provider-tab" data-provider="fishaudio" type="button">
+                    <strong>Fish Audio API</strong>
+                    <small>Fast voice cloning API</small>
+                  </button>
+                  <button class="provider-tab" data-provider="custom" type="button">
+                    <strong>Free GPU / Custom API</strong>
+                    <small>Colab IndicF5 / XTTS URL</small>
+                  </button>
+                  <button class="provider-tab active" data-provider="browser" type="button">
+                    <strong>Browser Voice</strong>
+                    <small>Default system TTS</small>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel: ElevenLabs -->
+              <div class="setting-col provider-panel" id="panel-elevenlabs">
+                <div class="field-grid">
+                  <div>
+                    <label class="field-label" for="elApiKey">ElevenLabs API Key</label>
+                    <input type="password" class="text-input" id="elApiKey" placeholder="sk_..." style="width:100%;" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="elVoiceId">Cloned Voice ID</label>
+                    <input type="text" class="text-input" id="elVoiceId" placeholder="e.g. 21m00Tcm4TlvDq8ikWAM" style="width:100%;" />
+                  </div>
+                </div>
+                <div class="field-grid">
+                  <div>
+                    <label class="field-label" for="elModelId">Speech Model</label>
+                    <select class="select-clean" id="elModelId" style="width:100%; max-width:none;">
+                      <option value="eleven_multilingual_v2">Multilingual v2 (Best Malayalam &amp; Emotion)</option>
+                      <option value="eleven_flash_v2_5">Flash v2.5 (Ultra-Fast Low Latency)</option>
+                      <option value="eleven_turbo_v2_5">Turbo v2.5 (Balanced)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="jamoPersonaName">Jamo Persona / Nickname</label>
+                    <input type="text" class="text-input" id="jamoPersonaName" placeholder="Jamo" style="width:100%;" />
+                  </div>
+                </div>
+                <div class="helper-box">
+                  <strong>How it works:</strong> In ElevenLabs, clone the single voice clip once to get a <strong>Voice ID</strong> and an <strong>API Key</strong>. Paste both above. When you switch moods in Jamo, stability &amp; expressiveness automatically adapt!
+                </div>
+              </div>
+
+              <!-- Panel: Fish Audio -->
+              <div class="setting-col provider-panel" id="panel-fishaudio">
+                <div class="field-grid">
+                  <div>
+                    <label class="field-label" for="fishApiKey">Fish Audio API Key</label>
+                    <input type="password" class="text-input" id="fishApiKey" placeholder="Paste Fish Audio API key" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="fishRefId">Cloned Voice Model ID (reference_id)</label>
+                    <input type="text" class="text-input" id="fishRefId" placeholder="Paste Fish Audio model ID" style="width:100%;" />
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="fishEndpoint">API Endpoint (Optional CORS Proxy)</label>
+                  <input type="url" class="text-input" id="fishEndpoint" value="https://api.fish.audio/v1/tts" style="width:100%;" />
+                </div>
+                <div class="helper-box">
+                  <strong>Note:</strong> Create a voice model on fish.audio with your single audio clip and copy its <strong>Model ID</strong> + <strong>API Key</strong>. If the browser reports a CORS block on GitHub Pages, route it through a free Cloudflare Worker URL above.
+                </div>
+              </div>
+
+              <!-- Panel: Custom / Free GPU (Colab / IndicF5 / XTTS) -->
+              <div class="setting-col provider-panel" id="panel-custom">
+                <div class="field-grid">
+                  <div>
+                    <label class="field-label" for="customTtsUrl">Free GPU / Custom TTS Endpoint URL</label>
+                    <input type="url" class="text-input" id="customTtsUrl" placeholder="https://xxxx.trycloudflare.com/tts" style="width:100%;" />
+                  </div>
+                  <div>
+                    <label class="field-label" for="customTtsToken">Optional Auth Token</label>
+                    <input type="password" class="text-input" id="customTtsToken" placeholder="Leave blank if none" style="width:100%;" />
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label">Reference Voice Sample (Girlfriend's Single Audio Clip)</label>
+                  <div class="vp-actions">
+                    <input type="file" id="refVoiceFileInput" accept="audio/*" hidden />
+                    <button class="btn-secondary-sm" id="uploadRefVoiceBtn" type="button">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      <span>Upload Reference Clip</span>
+                    </button>
+                    <button class="btn-secondary-sm" id="playRefVoiceBtn" type="button" style="display:none;">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      <span>Preview Clip</span>
+                    </button>
+                    <span id="refVoiceMeta" style="font-size:12.5px; color:var(--text-secondary); align-self:center;">No clip selected</span>
+                  </div>
+                </div>
+                <div class="helper-box">
+                  <strong>100% Free GPU Option:</strong> Runs IndicF5 / XTTS on Google Colab or Hugging Face Space and sends <code>{ text, mood, lang, ref_audio_b64 }</code> to your endpoint URL, playing back the cloned Malayalam audio directly.
+                </div>
+              </div>
+
+              <!-- Panel: Browser Default -->
+              <div class="setting-col provider-panel active" id="panel-browser">
+                <div class="setting-row" style="padding:0; border:none;">
+                  <div class="setting-info">
+                    <h4>System Browser Voice</h4>
+                    <p>Uses your device's built-in speech engine when no Cloned Voice API is selected.</p>
+                  </div>
+                  <select class="select-clean" id="voiceSelect">
+                    <option value="">System Default</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Auto Mood Voice Adaptation + Save & Test Buttons -->
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4>Auto-Adapt Voice Emotion to Selected Mood</h4>
+                  <p>Automatically adjusts vocal warmth, stability, and delivery style for Romantic, Caring, Playful, and Calm modes.</p>
+                </div>
+                <label class="ios-switch">
+                  <input type="checkbox" id="autoMoodVoiceToggle" checked />
+                  <span class="ios-slider"></span>
+                </label>
+              </div>
+
+              <div class="setting-col">
+                <div class="vp-actions">
+                  <button class="btn-accent-sm" id="saveVoiceConfigBtn" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Save Voice Settings</span>
+                  </button>
+                  <button class="btn-secondary-sm" id="testClonedVoiceBtn" type="button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Test Jamo's Voice</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 2: AI MIND (GEMINI API + MOOD) & CONNECTED POWER -->
             <div class="settings-section">
               <div class="settings-sec-head">
                 <h3>
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FA2D48" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                  <span>Connected Power &amp; Speaker (കണക്റ്റഡ് പവർ)</span>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  <span>AI Mind &amp; Connected Power (കണക്റ്റഡ് പവർ)</span>
                 </h3>
                 <span id="wakeLockState">Standard</span>
               </div>
 
-              <div class="setting-row">
+              <div class="setting-col">
                 <div class="setting-info">
-                  <h4>Keep Screen Awake (Smart Speaker Mode)</h4>
-                  <p>Prevents your iPad or phone display from sleeping while Jamo is running.</p>
+                  <h4>Gemini AI Key (For Malayalam Replies &amp; Moods — Free Tier)</h4>
+                  <p>Powers Jamo's natural Malayalam &amp; English conversations in Romantic, Caring, Playful, or Calm moods. Saved privately in your browser only.</p>
                 </div>
-                <label class="ios-switch">
-                  <input type="checkbox" id="wakeLockToggle" />
-                  <span class="ios-slider"></span>
-                </label>
+                <div class="input-row">
+                  <input type="password" class="text-input" id="geminiKeyInput" placeholder="Paste your free Google AI Studio Gemini API Key" />
+                  <button class="btn-accent-sm" id="saveKeyBtn" type="button">Save Key</button>
+                </div>
               </div>
 
               <div class="setting-row">
                 <div class="setting-info">
-                  <h4>Wake Word Listening ("Jamo" / "ജാമോ")</h4>
-                  <p>Keeps hands-free microphone ready when the Assistant tab is active.</p>
+                  <h4>Default Mood</h4>
+                  <p>You can also switch moods anytime right above the Voice Orb.</p>
                 </div>
-                <label class="ios-switch">
-                  <input type="checkbox" id="wakeWordToggle" />
-                  <span class="ios-slider"></span>
-                </label>
+                <select class="select-clean" id="settingsMoodSelect">
+                  <option value="romantic">Romantic (റൊമാന്റിക്)</option>
+                  <option value="caring">Caring (കെയറിംഗ്)</option>
+                  <option value="playful">Playful (പ്ലേഫുൾ)</option>
+                  <option value="calm">Calm (ശാന്തം)</option>
+                  <option value="normal">Normal (നോർമൽ)</option>
+                </select>
               </div>
 
               <div class="setting-row">
                 <div class="setting-info">
                   <h4>Assistant Language</h4>
-                  <p>Speech recognition and reply language preference.</p>
+                  <p>Speech recognition language for your microphone.</p>
                 </div>
                 <select class="select-clean" id="langSelect">
                   <option value="ml-IN">Malayalam + English (ml-IN)</option>
@@ -2458,34 +2559,35 @@
 
               <div class="setting-row">
                 <div class="setting-info">
-                  <h4>Speaker Voice</h4>
-                  <p>Choose your preferred system speech synthesis voice.</p>
+                  <h4>Keep Screen Awake (Smart Speaker Mode)</h4>
+                  <p>Prevents your iPad or phone screen from sleeping while Jamo is active.</p>
                 </div>
-                <select class="select-clean" id="voiceSelect">
-                  <option value="">System Default</option>
-                </select>
+                <label class="ios-switch">
+                  <input type="checkbox" id="wakeLockToggle" />
+                  <span class="ios-slider"></span>
+                </label>
               </div>
 
-              <div class="setting-row" style="flex-direction:column; align-items:stretch; gap:10px;">
+              <div class="setting-row">
                 <div class="setting-info">
-                  <h4>Optional Gemini AI Key (For Deep Conversations)</h4>
-                  <p>Saved privately in your browser only. Leave blank to use Jamo's built-in smart speaker engine.</p>
+                  <h4>Wake Word Listening ("Jamo" / "ജാമോ")</h4>
+                  <p>Keeps hands-free microphone ready when the Assistant tab is open.</p>
                 </div>
-                <div class="input-row">
-                  <input type="password" class="text-input" id="geminiKeyInput" placeholder="Paste Gemini API key (optional)" />
-                  <button class="btn-secondary-sm" id="saveKeyBtn" type="button">Save Key</button>
-                </div>
+                <label class="ios-switch">
+                  <input type="checkbox" id="wakeWordToggle" />
+                  <span class="ios-slider"></span>
+                </label>
               </div>
             </div>
 
-            <!-- Section 2: My Voiceprint (Directly Under Connected Power!) -->
+            <!-- SECTION 3: MY VOICEPRINT (RECOGNIZES YOUR VOICE) -->
             <div class="settings-section" id="voiceprintSection">
               <div class="settings-sec-head">
                 <h3>
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
-                  <span>എന്റെ വോയ്‌സ്‌പ്രിന്റ് (My Voiceprint)</span>
+                  <span>എന്റെ വോയ്‌സ്‌പ്രിന്റ് (My Voiceprint — Your ID)</span>
                 </h3>
-                <span>Personal Speaker ID</span>
+                <span>Recognizes Your Voice</span>
               </div>
 
               <div class="vp-panel">
@@ -2495,9 +2597,9 @@
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                       <span id="vpStatusLabel">Voiceprint Not Enrolled</span>
                     </div>
-                    <div style="font-size:12px; color:var(--text-secondary); margin-top:3px;" id="vpMetaText">Record a 4-second voice sample or upload an audio clip so Jamo recognizes your voice.</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:3px;" id="vpMetaText">Record a 4-second sample of YOUR voice so Jamo recognizes you.</div>
                   </div>
-                  <input type="text" class="text-input" id="speakerNameInput" value="Adith" style="max-width:150px; height:36px;" placeholder="Speaker name" />
+                  <input type="text" class="text-input" id="speakerNameInput" value="Adith" style="max-width:150px; height:36px;" placeholder="Your name" />
                 </div>
 
                 <div class="vp-wave-box">
@@ -2507,18 +2609,18 @@
                 <div class="vp-actions">
                   <button class="btn-accent-sm" id="recordVpBtn" type="button">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>
-                    <span id="recordVpText">Record Voice (4s)</span>
+                    <span id="recordVpText">Record My Voice (4s)</span>
                   </button>
 
                   <input type="file" id="uploadVpInput" accept="audio/*" hidden />
                   <button class="btn-secondary-sm" id="uploadVpBtn" type="button">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    <span>Upload Voice Sample</span>
+                    <span>Upload My Sample</span>
                   </button>
 
                   <button class="btn-secondary-sm" id="playVpBtn" type="button" style="display:none;">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    <span>Play Sample</span>
+                    <span>Play</span>
                   </button>
 
                   <button class="btn-secondary-sm" id="deleteVpBtn" type="button" style="display:none; color:#FB7185;">
@@ -2530,8 +2632,8 @@
 
               <div class="setting-row">
                 <div class="setting-info">
-                  <h4>Voiceprint Owner Greeting &amp; Lock</h4>
-                  <p>Personalizes replies to your enrolled speaker profile when voice commands are used.</p>
+                  <h4>Owner Personalization</h4>
+                  <p>Addresses you personally by name when responding to voice commands.</p>
                 </div>
                 <label class="ios-switch">
                   <input type="checkbox" id="vpLockToggle" checked />
@@ -2540,16 +2642,16 @@
               </div>
             </div>
 
-            <!-- Section 3: Audio & Display -->
+            <!-- SECTION 4: SOUND EQUALIZER & DISPLAY -->
             <div class="settings-section">
               <div class="settings-sec-head">
                 <h3>
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
                   <span>Sound Equalizer &amp; Display</span>
                 </h3>
               </div>
 
-              <div class="setting-row" style="flex-direction:column; align-items:flex-start; gap:12px;">
+              <div class="setting-col">
                 <div class="setting-info">
                   <h4>Acoustic Equalizer Preset</h4>
                   <p>Real-time Web Audio tone shaping for built-in and local music.</p>
@@ -2638,15 +2740,16 @@
     </button>
   </nav>
 
-  <!-- Hidden Native Audio Element for Local Files -->
+  <!-- Native Audio Elements -->
   <audio id="localAudioEl" crossorigin="anonymous" playsinline></audio>
+  <audio id="ttsAudioEl" playsinline></audio>
 
   <script>
     (() => {
       'use strict';
 
       // ============================================================
-      // 1. EDITORIAL SVG COVER ART GENERATOR (Zero Skeleton Boxes!)
+      // 1. EDITORIAL SVG COVER ART GENERATOR
       // ============================================================
       function makeCoverSvg(c1, c2, c3, label, subtitle, motif) {
         const shapes = {
@@ -2690,7 +2793,7 @@
       }
 
       // ============================================================
-      // 2. CURATED TRACK LIBRARY (Real Web Audio Synth + YT + Local)
+      // 2. CURATED TRACK LIBRARY
       // ============================================================
       const builtInTracks = [
         {
@@ -2703,7 +2806,7 @@
           colors: ['rgba(250, 45, 72, 0.34)', 'rgba(124, 92, 255, 0.25)'],
           accent: '#FA2D48',
           art: makeCoverSvg('#9F1239', '#1E1B4B', '#FB7185', 'Monsoon Dusk', 'CHILL ACOUSTIC', 'sunset'),
-          notes: 'Warm rose-tinted electric piano chords with gentle evening resonance. Ideal for relaxing or unwinding.',
+          notes: 'Warm rose-tinted electric piano chords with gentle evening resonance.',
           chords: [[261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 329.63, 392.0], [174.61, 220.0, 261.63, 329.63], [196.0, 246.94, 293.66, 392.0]],
           tempoMs: 2600,
           wave: 'triangle'
@@ -2718,7 +2821,7 @@
           colors: ['rgba(16, 185, 129, 0.30)', 'rgba(14, 165, 233, 0.24)'],
           accent: '#10B981',
           art: makeCoverSvg('#065F46', '#0F172A', '#34D399', 'Backwater Dawn', 'ACOUSTIC WARMTH', 'waves'),
-          notes: 'Soft plucked acoustic harmonics inspired by misty early mornings across calm Kerala waters.',
+          notes: 'Soft plucked acoustic harmonics inspired by misty mornings over calm Kerala waters.',
           chords: [[293.66, 369.99, 440.0, 554.37], [246.94, 293.66, 369.99, 440.0], [196.0, 246.94, 293.66, 369.99], [220.0, 277.18, 329.63, 440.0]],
           tempoMs: 2300,
           wave: 'sine'
@@ -2733,7 +2836,7 @@
           colors: ['rgba(124, 92, 255, 0.34)', 'rgba(56, 189, 248, 0.22)'],
           accent: '#8B5CF6',
           art: makeCoverSvg('#3B0764', '#0F172A', '#A855F7', 'Velvet Midnight', 'LATE NIGHT LO-FI', 'aurora'),
-          notes: 'Deep velvety synth pads with slow atmospheric swells crafted for late-night smart speaker listening.',
+          notes: 'Deep velvety synth pads with slow atmospheric swells crafted for late-night listening.',
           chords: [[233.08, 293.66, 349.23, 440.0], [196.0, 233.08, 293.66, 349.23], [155.56, 196.0, 233.08, 293.66], [174.61, 220.0, 261.63, 349.23]],
           tempoMs: 3100,
           wave: 'sine'
@@ -2748,7 +2851,7 @@
           colors: ['rgba(245, 158, 11, 0.32)', 'rgba(239, 68, 68, 0.24)'],
           accent: '#F59E0B',
           art: makeCoverSvg('#B45309', '#450A0A', '#FBBF24', 'Golden Hour', 'FINGERSTYLE', 'strings'),
-          notes: 'Gentle warm finger-strummed harmonic intervals with cozy analog tape softness.',
+          notes: 'Warm finger-strummed harmonic intervals with cozy analog tape softness.',
           chords: [[329.63, 415.3, 493.88, 622.25], [277.18, 329.63, 415.3, 493.88], [220.0, 277.18, 329.63, 415.3], [246.94, 311.13, 369.99, 493.88]],
           tempoMs: 2100,
           wave: 'triangle'
@@ -2763,14 +2866,14 @@
           colors: ['rgba(56, 189, 248, 0.30)', 'rgba(99, 102, 241, 0.26)'],
           accent: '#38BDF8',
           art: makeCoverSvg('#0369A1', '#1E1B4B', '#38BDF8', 'Studio Focus', 'DEEP WORK', 'prism'),
-          notes: 'Clean minimal harmonic pulses designed to keep your mind sharp while editing, writing, or coding.',
+          notes: 'Clean minimal harmonic pulses to keep your mind sharp while editing or writing.',
           chords: [[261.63, 329.63, 392.0, 523.25], [246.94, 293.66, 392.0, 493.88], [220.0, 261.63, 329.63, 440.0], [196.0, 261.63, 329.63, 392.0]],
           tempoMs: 2400,
           wave: 'sine'
         },
         {
           id: 't6',
-          title: 'Vinyl Rain Café',
+          title: 'Vinyl Rain Cafe',
           artist: 'Kochi Lo-Fi Club',
           mood: 'Chill',
           duration: 224,
@@ -2778,7 +2881,7 @@
           colors: ['rgba(236, 72, 153, 0.30)', 'rgba(249, 115, 22, 0.22)'],
           accent: '#EC4899',
           art: makeCoverSvg('#831843', '#27272A', '#F472B6', 'Vinyl Rain', 'CAFE VIBES', 'vinyl'),
-          notes: 'Cozy café jazz sevenths wrapped in warm lo-fi ambience for effortless background listening.',
+          notes: 'Cozy cafe jazz sevenths wrapped in warm lo-fi ambience.',
           chords: [[293.66, 349.23, 440.0, 523.25], [196.0, 246.94, 349.23, 440.0], [261.63, 329.63, 392.0, 493.88], [220.0, 261.63, 349.23, 392.0]],
           tempoMs: 2500,
           wave: 'triangle'
@@ -2786,8 +2889,60 @@
       ];
 
       // ============================================================
-      // 3. STATE MANAGEMENT
+      // 3. MOOD PROFILES (AI PERSONALITY + AUTOMATIC VOICE TUNING)
       // ============================================================
+      const MOOD_PROFILES = {
+        romantic: {
+          label: 'Romantic',
+          mlLabel: 'റൊമാന്റിക്',
+          prompt: 'Speak like a deeply affectionate, warm, romantic partner talking lovingly to Adith. Use sweet, natural everyday Malayalam (or English if spoken in English) with soft emotional warmth. Keep replies to 1-2 short natural spoken sentences without markdown or asterisks.',
+          el: { stability: 0.34, similarity_boost: 0.85, style: 0.62, use_speaker_boost: true },
+          tts: { rate: 0.94, pitch: 1.04 },
+          testMl: 'ഹായ് ആദി, ഞാൻ നിന്റെ ജാമോ ആണ്. നിനക്ക് എന്ത് വേണമെങ്കിലും എന്നോട് പറഞ്ഞാൽ മതി, ഞാൻ കൂടെയുണ്ട്.',
+          greetingMl: (name) => `ഹായ് ${name}, ഞാൻ നിന്റെ ജാമോ ആണ്. ഇന്ന് എന്താ വിശേഷം? പാട്ട് കേൾക്കണോ അതോ എന്നോട് സംസാരിക്കണോ?`
+        },
+        caring: {
+          label: 'Caring',
+          mlLabel: 'കെയറിംഗ്',
+          prompt: 'Speak like a gentle, caring, supportive loved one checking in on Adith with warmth and reassurance. Use natural conversational Malayalam (or English if asked in English). Keep replies to 1-2 short spoken sentences with zero markdown.',
+          el: { stability: 0.48, similarity_boost: 0.85, style: 0.38, use_speaker_boost: true },
+          tts: { rate: 0.96, pitch: 1.02 },
+          testMl: 'ഹായ് ആദി, നീ ഓക്കെ അല്ലേ? ഒട്ടും ടെൻഷൻ അടിക്കണ്ട, നിനക്ക് ആവശ്യമുള്ളതെല്ലാം ഞാൻ നോക്കിക്കോളാം.',
+          greetingMl: (name) => `ഹായ് ${name}, സുഖമാണോ? വെള്ളം കുടിച്ചോ? എന്തെങ്കിലും സഹായം വേണമെങ്കിൽ എന്നോട് പറയൂ.`
+        },
+        playful: {
+          label: 'Playful',
+          mlLabel: 'പ്ലേഫുൾ',
+          prompt: 'Speak in a fun, cheeky, teasing, cheerful tone like a playful girlfriend chatting with Adith. Use lively natural Malayalam (or English if asked in English). Keep replies to 1-2 crisp spoken sentences without markdown.',
+          el: { stability: 0.28, similarity_boost: 0.82, style: 0.72, use_speaker_boost: true },
+          tts: { rate: 1.05, pitch: 1.08 },
+          testMl: 'ഓഹോ! ആദി വിളിച്ചല്ലോ! ഇന്ന് എന്ത് കുസൃതിയാ ഒപ്പിക്കാൻ പോകുന്നത്? ഒരു നല്ല പാട്ട് ഇടട്ടെ?',
+          greetingMl: (name) => `ഹേയ് ${name}! എന്താ പരിപാടി? ബോറടിച്ചിരിക്കുകയാണെങ്കിൽ ഒരു അടിപൊളി പാട്ട് പ്ലേ ചെയ്യട്ടെ?`
+        },
+        calm: {
+          label: 'Calm',
+          mlLabel: 'ശാന്തം',
+          prompt: 'Speak in a very soft, peaceful, soothing late-night voice to help Adith relax and unwind. Use gentle Malayalam (or English if asked in English). Keep replies brief (1-2 calm spoken sentences) without markdown.',
+          el: { stability: 0.62, similarity_boost: 0.86, style: 0.22, use_speaker_boost: true },
+          tts: { rate: 0.88, pitch: 0.96 },
+          testMl: 'ശാന്തമായി ഒന്ന് റിലാക്സ് ചെയ്യൂ ആദി. പതുക്കെ ഒരു ലോ-ഫൈ മ്യൂസിക് കേട്ട് ഇരിക്കാം.',
+          greetingMl: (name) => `${name}, ഒന്ന് റിലാക്സ് ചെയ്യൂ. ശാന്തമായ മ്യൂസിക് പ്ലേ ചെയ്യണോ?`
+        },
+        normal: {
+          label: 'Normal',
+          mlLabel: 'നോർമൽ',
+          prompt: 'Speak as a natural, friendly, smart personal voice assistant named Jamo for Adith. Reply clearly in the same language (Malayalam or English) in 1-2 concise spoken sentences without markdown.',
+          el: { stability: 0.50, similarity_boost: 0.84, style: 0.25, use_speaker_boost: true },
+          tts: { rate: 1.0, pitch: 1.0 },
+          testMl: 'ഹലോ ആദി, ഞാൻ ജാമോ ആണ്. വോയിസ് സിസ്റ്റം കൃത്യമായി പ്രവർത്തിക്കുന്നുണ്ട്.',
+          greetingMl: (name) => `ഹായ് ${name}! ഞാൻ ജാമോ ആണ്. പാട്ട് പ്ലേ ചെയ്യാനോ ടൈമർ സെറ്റ് ചെയ്യാനോ പറയൂ.`
+        }
+      };
+
+      // ============================================================
+      // 4. STATE MANAGEMENT
+      // ============================================================
+      const savedVoiceCfg = JSON.parse(localStorage.getItem('jamo_voice_cfg') || '{}');
       const state = {
         tracks: [...builtInTracks],
         currentIndex: 0,
@@ -2802,10 +2957,27 @@
         lang: localStorage.getItem('jamo_lang') || 'ml-IN',
         speakerName: localStorage.getItem('jamo_speaker_name') || 'Adith',
         geminiKey: localStorage.getItem('jamo_gemini_key') || '',
+        jamoMood: localStorage.getItem('jamo_mood') || 'romantic',
         vpLock: localStorage.getItem('jamo_vp_lock') !== 'false',
         ambientEnabled: localStorage.getItem('jamo_ambient') !== 'false',
         nightDim: localStorage.getItem('jamo_night_dim') === 'true',
         voiceprint: JSON.parse(localStorage.getItem('jamo_voiceprint') || 'null'),
+        voiceCfg: {
+          provider: savedVoiceCfg.provider || 'browser',
+          elApiKey: savedVoiceCfg.elApiKey || '',
+          elVoiceId: savedVoiceCfg.elVoiceId || '',
+          elModelId: savedVoiceCfg.elModelId || 'eleven_multilingual_v2',
+          jamoPersonaName: savedVoiceCfg.jamoPersonaName || 'Jamo',
+          fishApiKey: savedVoiceCfg.fishApiKey || '',
+          fishRefId: savedVoiceCfg.fishRefId || '',
+          fishEndpoint: savedVoiceCfg.fishEndpoint || 'https://api.fish.audio/v1/tts',
+          customTtsUrl: savedVoiceCfg.customTtsUrl || '',
+          customTtsToken: savedVoiceCfg.customTtsToken || '',
+          autoMoodVoice: savedVoiceCfg.autoMoodVoice !== false,
+          refClipName: savedVoiceCfg.refClipName || '',
+          refClipDataUrl: savedVoiceCfg.refClipDataUrl || ''
+        },
+        chatHistory: [],
         isListening: false,
         wakeWordEnabled: false,
         wakeLockSentinel: null,
@@ -2827,19 +2999,22 @@
       let ytPlayer = null;
       let ytReady = false;
       let pendingYtVideoId = null;
+      let activeTtsBlobUrl = null;
+      let preDuckVolume = null;
 
       // Speech & Voiceprint Handles
       let recognition = null;
       let vpRecorder = null;
       let vpRecording = false;
       let vpAudioPlayer = null;
+      let refAudioPlayer = null;
 
-      // DOM Helpers
       const $ = (id) => document.getElementById(id);
       const localAudioEl = $('localAudioEl');
+      const ttsAudioEl = $('ttsAudioEl');
 
       // ============================================================
-      // 4. TOAST & NAVIGATION
+      // 5. TOAST & NAVIGATION
       // ============================================================
       let toastTimer = null;
       function showToast(msg) {
@@ -2847,7 +3022,7 @@
         t.textContent = msg;
         t.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
       }
 
       function switchView(viewName) {
@@ -2859,7 +3034,6 @@
           btn.classList.toggle('active', btn.dataset.view === viewName);
         });
 
-        // Hide mini-player on full Now Playing view for cleaner Apple Music feel
         $('miniPlayer').style.opacity = viewName === 'player' ? '0' : '1';
         $('miniPlayer').style.pointerEvents = viewName === 'player' ? 'none' : 'auto';
       }
@@ -2867,16 +3041,19 @@
       document.querySelectorAll('.nav-btn, .m-tab').forEach((btn) => {
         btn.addEventListener('click', () => switchView(btn.dataset.view));
       });
-
       document.querySelectorAll('[data-jump]').forEach((btn) => {
         btn.addEventListener('click', () => switchView(btn.dataset.jump));
       });
 
-      $('miniOpenPlayer').addEventListener('click', () => switchView('player'));
-      $('quickSettingsBtn').addEventListener('click', () => {
+      function jumpToClonedVoiceSetup() {
         switchView('settings');
-        setTimeout(() => $('voiceprintSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
-      });
+        setTimeout(() => $('clonedVoiceSection').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      }
+
+      $('miniOpenPlayer').addEventListener('click', () => switchView('player'));
+      $('quickSettingsBtn').addEventListener('click', jumpToClonedVoiceSetup);
+      $('tileClonedVoice').addEventListener('click', jumpToClonedVoiceSetup);
+      $('assistantVoicePill').addEventListener('click', jumpToClonedVoiceSetup);
 
       $('tileVoiceprint').addEventListener('click', () => {
         switchView('settings');
@@ -2887,10 +3064,6 @@
       $('openStandbyBtn').addEventListener('click', openStandby);
       $('npStandbyBtn').addEventListener('click', openStandby);
       $('exitStandbyBtn').addEventListener('click', () => $('standbyOverlay').classList.remove('active'));
-      $('tileTimer').addEventListener('click', () => {
-        startTimer(5 * 60);
-        switchView('assistant');
-      });
 
       function openStandby() {
         $('standbyOverlay').classList.add('active');
@@ -2898,37 +3071,31 @@
       }
 
       // ============================================================
-      // 5. WELCOME OVERLAY UNLOCK (Zero-Freeze Guaranteed!)
+      // 6. WELCOME OVERLAY UNLOCK (ZERO-FREEZE)
       // ============================================================
       let started = false;
       function handleStartJamo() {
         if (started) return;
         started = true;
-        // 1) Immediately hide overlay so UI NEVER freezes on iOS/iPadOS!
         $('welcomeOverlay').classList.add('hidden');
 
-        // 2) Safely unlock Web Audio & TTS asynchronously
         try {
           initAudioGraph();
-          if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         } catch (_) {}
 
         try {
-          if ('speechSynthesis' in window) {
-            window.speechSynthesis.getVoices();
-          }
+          if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
         } catch (_) {}
 
         showToast('Jamo Speaker Ready');
-        addChatMessage('jamo', `ഹായ് ${state.speakerName}! ഞാൻ ജാമോ ആണ്. പാട്ട് പ്ലേ ചെയ്യാനോ ടൈമർ സെറ്റ് ചെയ്യാനോ മൈക്ക് ടാപ്പ് ചെയ്യൂ.`);
+        const m = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
+        addChatMessage('jamo', m.greetingMl(state.speakerName));
       }
-
       $('startJamoBtn').addEventListener('click', handleStartJamo);
 
       // ============================================================
-      // 6. WEB AUDIO ENGINE + 3-BAND EQ + VISUALIZER
+      // 7. WEB AUDIO ENGINE + 3-BAND EQ + VISUALIZER
       // ============================================================
       function initAudioGraph() {
         if (audioCtx) return;
@@ -2973,6 +3140,26 @@
         } catch (_) {}
       }
 
+      function duckMusicForVoice(duck) {
+        if (duck) {
+          if (preDuckVolume === null) preDuckVolume = state.volume;
+          const lowered = Math.min(state.volume, 0.2);
+          if (masterGain) masterGain.gain.value = lowered;
+          localAudioEl.volume = lowered;
+          if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+            try { ytPlayer.setVolume(Math.round(lowered * 100)); } catch (_) {}
+          }
+        } else if (preDuckVolume !== null) {
+          const restore = preDuckVolume;
+          preDuckVolume = null;
+          if (masterGain) masterGain.gain.value = restore;
+          localAudioEl.volume = restore;
+          if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
+            try { ytPlayer.setVolume(Math.round(restore * 100)); } catch (_) {}
+          }
+        }
+      }
+
       function applyEqPreset(preset, notify = true) {
         state.eqPreset = preset;
         localStorage.setItem('jamo_eq', preset);
@@ -2992,11 +3179,9 @@
           btn.classList.toggle('active', btn.dataset.eq === preset);
         });
         $('npEqBadge').textContent = 'EQ: ' + p.label;
-        $('sidebarEqBadge').textContent = p.label;
         if (notify) showToast('EQ set to ' + p.label);
       }
 
-      // Warm Musical Synth Engine for Built-in Soundscapes
       function triggerSynthChord(track) {
         if (!audioCtx || !state.isPlaying) return;
         const chords = track.chords || builtInTracks[0].chords;
@@ -3041,20 +3226,14 @@
       }
 
       function stopSynthLoop() {
-        if (synthTimer) {
-          clearInterval(synthTimer);
-          synthTimer = null;
-        }
+        if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
       }
 
       // ============================================================
-      // 7. YOUTUBE IFRAME API INTEGRATION
+      // 8. YOUTUBE IFRAME API INTEGRATION
       // ============================================================
       function loadYouTubeApi() {
-        if (window.YT && window.YT.Player) {
-          ytReady = true;
-          return;
-        }
+        if (window.YT && window.YT.Player) { ytReady = true; return; }
         if (document.getElementById('yt-api-script')) return;
         const tag = document.createElement('script');
         tag.id = 'yt-api-script';
@@ -3094,14 +3273,8 @@
               },
               onStateChange: (e) => {
                 if (e.data === YT.PlayerState.ENDED) nextTrack();
-                if (e.data === YT.PlayerState.PLAYING) {
-                  state.isPlaying = true;
-                  updatePlayButtonsUI();
-                }
-                if (e.data === YT.PlayerState.PAUSED) {
-                  state.isPlaying = false;
-                  updatePlayButtonsUI();
-                }
+                if (e.data === YT.PlayerState.PLAYING) { state.isPlaying = true; updatePlayButtonsUI(); }
+                if (e.data === YT.PlayerState.PAUSED) { state.isPlaying = false; updatePlayButtonsUI(); }
               }
             }
           });
@@ -3129,11 +3302,9 @@
       }
 
       // ============================================================
-      // 8. CORE PLAYBACK CONTROLLER
+      // 9. CORE PLAYBACK CONTROLLER
       // ============================================================
-      function currentTrack() {
-        return state.tracks[state.currentIndex] || state.tracks[0];
-      }
+      function currentTrack() { return state.tracks[state.currentIndex] || state.tracks[0]; }
 
       function stopAllAudioSources() {
         stopSynthLoop();
@@ -3206,10 +3377,7 @@
       }
 
       function nextTrack() {
-        if (state.repeat) {
-          playTrackAt(state.currentIndex);
-          return;
-        }
+        if (state.repeat) { playTrackAt(state.currentIndex); return; }
         let nextIdx = (state.currentIndex + 1) % state.tracks.length;
         if (state.shuffle && state.tracks.length > 1) {
           do { nextIdx = Math.floor(Math.random() * state.tracks.length); } while (nextIdx === state.currentIndex);
@@ -3224,8 +3392,7 @@
           updateProgressUI();
           return;
         }
-        const prevIdx = (state.currentIndex - 1 + state.tracks.length) % state.tracks.length;
-        playTrackAt(prevIdx);
+        playTrackAt((state.currentIndex - 1 + state.tracks.length) % state.tracks.length);
       }
 
       function startProgressTicker() {
@@ -3235,19 +3402,14 @@
           const t = currentTrack();
           if (t.source === 'local') {
             state.currentTime = localAudioEl.currentTime || 0;
-            if (localAudioEl.duration && !isNaN(localAudioEl.duration)) {
-              t.duration = Math.floor(localAudioEl.duration);
-            }
+            if (localAudioEl.duration && !isNaN(localAudioEl.duration)) t.duration = Math.floor(localAudioEl.duration);
           } else if (t.source === 'youtube' && ytPlayer && typeof ytPlayer.getCurrentTime === 'function') {
             state.currentTime = ytPlayer.getCurrentTime() || 0;
             const d = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
             if (d > 0) t.duration = Math.floor(d);
           } else {
             state.currentTime += 0.5;
-            if (state.currentTime >= t.duration) {
-              nextTrack();
-              return;
-            }
+            if (state.currentTime >= t.duration) { nextTrack(); return; }
           }
           updateProgressUI();
         }, 500);
@@ -3257,9 +3419,7 @@
 
       function formatTime(sec) {
         const s = Math.max(0, Math.floor(sec || 0));
-        const m = Math.floor(s / 60);
-        const r = s % 60;
-        return `${m}:${r < 10 ? '0' : ''}${r}`;
+        return `${Math.floor(s / 60)}:${(s % 60) < 10 ? '0' : ''}${s % 60}`;
       }
 
       function updateProgressUI() {
@@ -3290,25 +3450,28 @@
           try { ytPlayer.setVolume(Math.round(state.volume * 100)); } catch (_) {}
         }
       }
-
       $('volumeSlider').addEventListener('input', (e) => setVolume(parseInt(e.target.value, 10) / 100));
 
       // ============================================================
-      // 9. DYNAMIC AMBIENT COLORS & UI RENDERING
+      // 10. UI RENDERING
       // ============================================================
       function updateDynamicTheme(track) {
         const c = track.colors || ['rgba(250, 45, 72, 0.28)', 'rgba(124, 92, 255, 0.22)'];
         document.documentElement.style.setProperty('--ambient-1', c[0]);
         document.documentElement.style.setProperty('--ambient-2', c[1]);
-        if (track.accent) {
-          document.documentElement.style.setProperty('--accent', track.accent);
-        }
+        if (track.accent) document.documentElement.style.setProperty('--accent', track.accent);
       }
 
       const PLAY_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
       const PAUSE_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
       const PLAY_BIG = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
       const PAUSE_BIG = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
 
       function updatePlayButtonsUI() {
         $('miniPlayBtn').innerHTML = state.isPlaying ? PAUSE_SVG : PLAY_SVG;
@@ -3328,17 +3491,14 @@
 
       function renderAllTrackUI() {
         const t = currentTrack();
-        // Hero card reflects first or active track
         $('heroArtImg').src = t.art;
         $('heroTitle').textContent = `${t.title} — ${t.artist}`;
         $('heroDesc').textContent = t.notes || 'Rich audio tuned for smart speaker listening.';
 
-        // Mini player
         $('miniArtImg').src = t.art;
         $('miniTitle').textContent = t.title;
         $('miniArtist').textContent = t.artist;
 
-        // Now Playing
         $('npArtImg').src = t.art;
         $('npTitle').textContent = t.title;
         $('npArtist').textContent = t.artist;
@@ -3346,7 +3506,6 @@
         $('npSourceBadge').textContent = t.source === 'youtube' ? 'YouTube Audio' : (t.source === 'local' ? 'Local Audio' : 'Jamo Audio Engine');
         $('npNotes').innerHTML = t.notes || 'Enjoy clear, balanced playback on Jamo Speaker.';
 
-        // Favorite heart
         const isFav = state.favorites.has(t.id);
         $('favBtn').style.color = isFav ? '#FA2D48' : 'var(--text-primary)';
         $('favBtn').innerHTML = isFav
@@ -3408,9 +3567,7 @@
             <div class="album-card ${active ? 'playing' : ''}" data-card-idx="${idx}">
               <div class="album-card-art">
                 <img src="${track.art}" alt="${escapeHtml(track.title)}" />
-                <div class="card-play-fab">
-                  ${active && state.isPlaying ? PAUSE_SVG : PLAY_SVG}
-                </div>
+                <div class="card-play-fab">${active && state.isPlaying ? PAUSE_SVG : PLAY_SVG}</div>
               </div>
               <div class="album-card-title">${escapeHtml(track.title)}</div>
               <div class="album-card-sub">${escapeHtml(track.artist)}</div>
@@ -3463,13 +3620,6 @@
         });
       }
 
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, (m) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[m]));
-      }
-
-      // Mood Chips Filter
       $('moodChips').addEventListener('click', (e) => {
         const chip = e.target.closest('.mood-chip');
         if (!chip) return;
@@ -3479,15 +3629,11 @@
         renderAlbumShelf();
       });
 
-      // Transport Listeners
       $('heroPlayBtn').addEventListener('click', () => {
         if (!state.isPlaying) playTrackAt(state.currentIndex);
         else switchView('player');
       });
-      $('heroAskBtn').addEventListener('click', () => {
-        switchView('assistant');
-        startVoiceRecognition();
-      });
+      $('heroAskBtn').addEventListener('click', () => { switchView('assistant'); startVoiceRecognition(); });
       $('npPlayBtn').addEventListener('click', togglePlayPause);
       $('miniPlayBtn').addEventListener('click', togglePlayPause);
       $('standbyPlayBtn').addEventListener('click', togglePlayPause);
@@ -3501,13 +3647,11 @@
         $('shuffleBtn').classList.toggle('active', state.shuffle);
         showToast(state.shuffle ? 'Shuffle On' : 'Shuffle Off');
       });
-
       $('repeatBtn').addEventListener('click', () => {
         state.repeat = !state.repeat;
         $('repeatBtn').classList.toggle('active', state.repeat);
         showToast(state.repeat ? 'Repeat Track On' : 'Repeat Off');
       });
-
       $('favBtn').addEventListener('click', () => {
         const id = currentTrack().id;
         if (state.favorites.has(id)) state.favorites.delete(id);
@@ -3517,15 +3661,12 @@
       });
 
       // ============================================================
-      // 10. ADD YOUTUBE & LOCAL AUDIO TRACKS
+      // 11. ADD YOUTUBE & LOCAL AUDIO
       // ============================================================
       function addYouTubeTrack(rawUrl) {
         const vid = extractYouTubeId(rawUrl);
-        if (!vid) {
-          showToast('Please paste a valid YouTube link');
-          return false;
-        }
-        const track = {
+        if (!vid) { showToast('Please paste a valid YouTube link'); return false; }
+        state.tracks.unshift({
           id: 'yt_' + vid + '_' + Date.now(),
           title: 'YouTube Track (' + vid + ')',
           artist: 'YouTube Music',
@@ -3537,8 +3678,7 @@
           accent: '#FF3B5C',
           art: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
           notes: 'Streaming directly from YouTube inside Jamo Speaker.'
-        };
-        state.tracks.unshift(track);
+        });
         playTrackAt(0);
         switchView('player');
         showToast('Added YouTube track to queue');
@@ -3556,7 +3696,6 @@
         if (!files.length) return;
         files.forEach((file) => {
           const cleanName = file.name.replace(/\.[^/.]+$/, '');
-          const url = URL.createObjectURL(file);
           state.tracks.unshift({
             id: 'loc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             title: cleanName,
@@ -3564,7 +3703,7 @@
             mood: 'Local',
             duration: 180,
             source: 'local',
-            url: url,
+            url: URL.createObjectURL(file),
             colors: ['rgba(34, 197, 94, 0.30)', 'rgba(16, 185, 129, 0.22)'],
             accent: '#22C55E',
             art: makeCoverSvg('#14532D', '#0F172A', '#4ADE80', cleanName.slice(0, 16), 'LOCAL AUDIO', 'vinyl'),
@@ -3577,7 +3716,7 @@
       });
 
       // ============================================================
-      // 11. LIVE AUDIO VISUALIZER (Smooth Apple-Style Bars)
+      // 12. AUDIO VISUALIZER
       // ============================================================
       function drawMusicVisualizer() {
         const canvas = $('musicVizCanvas');
@@ -3601,12 +3740,8 @@
         for (let i = 0; i < bars; i++) {
           let level = 0.08;
           if (state.isPlaying) {
-            if (data && data[i] > 2) {
-              level = Math.max(0.12, data[i] / 255);
-            } else {
-              // Gentle organic motion when YouTube IFrame plays (cross-origin audio)
-              level = 0.18 + 0.55 * Math.abs(Math.sin(t + i * 0.35) * Math.cos(t * 0.6 + i * 0.18));
-            }
+            if (data && data[i] > 2) level = Math.max(0.12, data[i] / 255);
+            else level = 0.18 + 0.55 * Math.abs(Math.sin(t + i * 0.35) * Math.cos(t * 0.6 + i * 0.18));
           }
           const barH = Math.max(4, level * (h - 8));
           const x = i * (barW + gap);
@@ -3618,7 +3753,8 @@
           ctx.fillStyle = state.isPlaying ? grad : 'rgba(255,255,255,0.16)';
 
           ctx.beginPath();
-          ctx.roundRect ? ctx.roundRect(x, y, barW, barH, 3) : ctx.rect(x, y, barW, barH);
+          if (ctx.roundRect) ctx.roundRect(x, y, barW, barH, 3);
+          else ctx.rect(x, y, barW, barH);
           ctx.fill();
         }
         requestAnimationFrame(drawMusicVisualizer);
@@ -3626,13 +3762,335 @@
       requestAnimationFrame(drawMusicVisualizer);
 
       // ============================================================
-      // 12. VOICE ASSISTANT (SPEECH RECOGNITION + TTS + COMMANDS)
+      // 13. CLONED VOICE API ENGINE (ELEVENLABS / FISH AUDIO / CUSTOM GPU / BROWSER)
+      // ============================================================
+      function getVoiceEngineSummary() {
+        const cfg = state.voiceCfg;
+        if (cfg.provider === 'elevenlabs' && cfg.elApiKey && cfg.elVoiceId) {
+          return { connected: true, label: 'ElevenLabs Cloned Voice', short: 'ElevenLabs API' };
+        }
+        if (cfg.provider === 'fishaudio' && cfg.fishApiKey && cfg.fishRefId) {
+          return { connected: true, label: 'Fish Audio Cloned Voice', short: 'Fish Audio API' };
+        }
+        if (cfg.provider === 'custom' && cfg.customTtsUrl) {
+          return { connected: true, label: 'Custom GPU Cloned Voice', short: 'Free GPU API' };
+        }
+        return { connected: false, label: 'Browser Voice (Fallback)', short: 'Browser TTS' };
+      }
+
+      function renderVoiceEngineStatusUI() {
+        const info = getVoiceEngineSummary();
+        const moodObj = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
+
+        $('clonedVoiceStatusLabel').textContent = info.connected ? ('Connected: ' + info.short) : 'Using Browser Fallback';
+        $('clonedVoiceStatusLabel').style.color = info.connected ? '#4ADE80' : '#FBBF24';
+
+        $('sidebarVoiceEngineText').textContent = 'Voice: ' + info.short;
+        $('sidebarMoodBadge').textContent = moodObj.label;
+
+        $('tileClonedVoiceSub').textContent = info.connected ? `${info.short} (${moodObj.label})` : 'Connect ElevenLabs / Fish / GPU';
+
+        $('assistantVoiceDot').classList.toggle('fallback', !info.connected);
+        $('assistantVoicePillText').textContent = info.connected
+          ? `${info.label} · Mood: ${moodObj.label}`
+          : 'Browser TTS active · Tap to connect Cloned Voice API';
+      }
+
+      function setJamoMood(moodKey, notify = false) {
+        if (!MOOD_PROFILES[moodKey]) return;
+        state.jamoMood = moodKey;
+        localStorage.setItem('jamo_mood', moodKey);
+        document.querySelectorAll('[data-jamo-mood]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.jamoMood === moodKey);
+        });
+        $('settingsMoodSelect').value = moodKey;
+        renderVoiceEngineStatusUI();
+        if (notify) {
+          const m = MOOD_PROFILES[moodKey];
+          showToast(`Jamo Mood: ${m.label} (${m.mlLabel})`);
+        }
+      }
+
+      $('assistantMoodBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jamo-mood]');
+        if (btn) setJamoMood(btn.dataset.jamoMood, true);
+      });
+      $('settingsMoodSelect').addEventListener('change', (e) => setJamoMood(e.target.value, true));
+
+      function selectProviderTab(provider) {
+        state.voiceCfg.provider = provider;
+        document.querySelectorAll('.provider-tab').forEach((t) => {
+          t.classList.toggle('active', t.dataset.provider === provider);
+        });
+        document.querySelectorAll('.provider-panel').forEach((p) => {
+          p.classList.toggle('active', p.id === 'panel-' + provider);
+        });
+      }
+
+      $('providerTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.provider-tab');
+        if (tab) selectProviderTab(tab.dataset.provider);
+      });
+
+      function hydrateVoiceSettingsForm() {
+        const c = state.voiceCfg;
+        selectProviderTab(c.provider);
+        $('elApiKey').value = c.elApiKey;
+        $('elVoiceId').value = c.elVoiceId;
+        $('elModelId').value = c.elModelId;
+        $('jamoPersonaName').value = c.jamoPersonaName || 'Jamo';
+        $('fishApiKey').value = c.fishApiKey;
+        $('fishRefId').value = c.fishRefId;
+        $('fishEndpoint').value = c.fishEndpoint || 'https://api.fish.audio/v1/tts';
+        $('customTtsUrl').value = c.customTtsUrl;
+        $('customTtsToken').value = c.customTtsToken;
+        $('autoMoodVoiceToggle').checked = c.autoMoodVoice !== false;
+        if (c.refClipName) {
+          $('refVoiceMeta').textContent = 'Loaded: ' + c.refClipName;
+          $('playRefVoiceBtn').style.display = c.refClipDataUrl ? 'inline-flex' : 'none';
+        }
+        renderVoiceEngineStatusUI();
+      }
+
+      function saveVoiceConfigFromForm(notify = true) {
+        state.voiceCfg.elApiKey = $('elApiKey').value.trim();
+        state.voiceCfg.elVoiceId = $('elVoiceId').value.trim();
+        state.voiceCfg.elModelId = $('elModelId').value;
+        state.voiceCfg.jamoPersonaName = $('jamoPersonaName').value.trim() || 'Jamo';
+        state.voiceCfg.fishApiKey = $('fishApiKey').value.trim();
+        state.voiceCfg.fishRefId = $('fishRefId').value.trim();
+        state.voiceCfg.fishEndpoint = $('fishEndpoint').value.trim() || 'https://api.fish.audio/v1/tts';
+        state.voiceCfg.customTtsUrl = $('customTtsUrl').value.trim();
+        state.voiceCfg.customTtsToken = $('customTtsToken').value.trim();
+        state.voiceCfg.autoMoodVoice = $('autoMoodVoiceToggle').checked;
+
+        try {
+          localStorage.setItem('jamo_voice_cfg', JSON.stringify(state.voiceCfg));
+        } catch (_) {
+          // If reference clip exceeds localStorage quota, persist metadata without huge base64
+          const slim = { ...state.voiceCfg, refClipDataUrl: '' };
+          localStorage.setItem('jamo_voice_cfg', JSON.stringify(slim));
+        }
+        renderVoiceEngineStatusUI();
+        if (notify) showToast('Jamo Voice settings saved!');
+      }
+
+      $('saveVoiceConfigBtn').addEventListener('click', () => saveVoiceConfigFromForm(true));
+
+      $('uploadRefVoiceBtn').addEventListener('click', () => $('refVoiceFileInput').click());
+      $('refVoiceFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          state.voiceCfg.refClipName = file.name;
+          state.voiceCfg.refClipDataUrl = reader.result;
+          $('refVoiceMeta').textContent = 'Loaded: ' + file.name;
+          $('playRefVoiceBtn').style.display = 'inline-flex';
+          saveVoiceConfigFromForm(false);
+          showToast('Reference voice clip loaded');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      $('playRefVoiceBtn').addEventListener('click', () => {
+        if (!state.voiceCfg.refClipDataUrl) return;
+        if (refAudioPlayer) refAudioPlayer.pause();
+        refAudioPlayer = new Audio(state.voiceCfg.refClipDataUrl);
+        refAudioPlayer.play().catch(() => showToast('Could not play preview'));
+      });
+
+      function playAudioBlob(blob) {
+        return new Promise((resolve, reject) => {
+          if (activeTtsBlobUrl) {
+            URL.revokeObjectURL(activeTtsBlobUrl);
+            activeTtsBlobUrl = null;
+          }
+          activeTtsBlobUrl = URL.createObjectURL(blob);
+          ttsAudioEl.src = activeTtsBlobUrl;
+          ttsAudioEl.volume = 1.0;
+
+          const finish = () => {
+            $('voiceOrbBtn').classList.remove('speaking');
+            $('orbStatusTitle').textContent = `Hi, I'm ${state.voiceCfg.jamoPersonaName || 'Jamo'}`;
+            duckMusicForVoice(false);
+            resolve();
+          };
+
+          ttsAudioEl.onplay = () => {
+            duckMusicForVoice(true);
+            $('voiceOrbBtn').classList.add('speaking');
+            $('orbStatusTitle').textContent = `${state.voiceCfg.jamoPersonaName || 'Jamo'} is speaking...`;
+          };
+          ttsAudioEl.onended = finish;
+          ttsAudioEl.onerror = (err) => {
+            finish();
+            reject(err);
+          };
+          ttsAudioEl.play().catch((err) => {
+            finish();
+            reject(err);
+          });
+        });
+      }
+
+      async function speakViaElevenLabs(text, moodObj) {
+        const cfg = state.voiceCfg;
+        const voiceSettings = cfg.autoMoodVoice
+          ? moodObj.el
+          : { stability: 0.5, similarity_boost: 0.82, style: 0.25, use_speaker_boost: true };
+
+        const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(cfg.elVoiceId)}`, {
+          method: 'POST',
+          headers: {
+            'xi-api-key': cfg.elApiKey,
+            'Content-Type': 'application/json',
+            'Accept': 'audio/mpeg'
+          },
+          body: JSON.stringify({
+            text: text,
+            model_id: cfg.elModelId || 'eleven_multilingual_v2',
+            voice_settings: voiceSettings
+          })
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`ElevenLabs (${res.status}): ${errText.slice(0, 80) || 'Check API Key / Voice ID'}`);
+        }
+        const blob = await res.blob();
+        await playAudioBlob(blob);
+      }
+
+      async function speakViaFishAudio(text) {
+        const cfg = state.voiceCfg;
+        const res = await fetch(cfg.fishEndpoint || 'https://api.fish.audio/v1/tts', {
+          method: 'POST',
+          headers: {
+            'Authorization': 'Bearer ' + cfg.fishApiKey,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            text: text,
+            reference_id: cfg.fishRefId,
+            format: 'mp3',
+            latency: 'normal'
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`Fish Audio (${res.status}): Check API Key / Model ID / CORS`);
+        }
+        const blob = await res.blob();
+        await playAudioBlob(blob);
+      }
+
+      async function speakViaCustomGpu(text) {
+        const cfg = state.voiceCfg;
+        const headers = { 'Content-Type': 'application/json' };
+        if (cfg.customTtsToken) headers['Authorization'] = 'Bearer ' + cfg.customTtsToken;
+
+        const res = await fetch(cfg.customTtsUrl, {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify({
+            text: text,
+            mood: state.jamoMood,
+            lang: /[\u0D00-\u0D7F]/.test(text) ? 'ml' : 'en',
+            ref_audio_b64: cfg.refClipDataUrl || null
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`Custom Voice Server (${res.status}): Check endpoint URL`);
+        }
+        const blob = await res.blob();
+        await playAudioBlob(blob);
+      }
+
+      function speakViaBrowserTts(text, moodObj) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = /[\u0D00-\u0D7F]/.test(text) ? 'ml-IN' : state.lang;
+          const savedUri = localStorage.getItem('jamo_voice_uri');
+          if (savedUri) {
+            const match = window.speechSynthesis.getVoices().find((v) => v.voiceURI === savedUri);
+            if (match) utter.voice = match;
+          }
+          if (state.voiceCfg.autoMoodVoice && moodObj && moodObj.tts) {
+            utter.rate = moodObj.tts.rate;
+            utter.pitch = moodObj.tts.pitch;
+          }
+          utter.onstart = () => {
+            duckMusicForVoice(true);
+            $('voiceOrbBtn').classList.add('speaking');
+            $('orbStatusTitle').textContent = `${state.voiceCfg.jamoPersonaName || 'Jamo'} is speaking...`;
+          };
+          utter.onend = () => {
+            duckMusicForVoice(false);
+            $('voiceOrbBtn').classList.remove('speaking');
+            $('orbStatusTitle').textContent = `Hi, I'm ${state.voiceCfg.jamoPersonaName || 'Jamo'}`;
+          };
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      async function speakReply(text) {
+        const cleanText = String(text || '').replace(/[*_#`]/g, '').trim();
+        if (!cleanText) return;
+        const moodObj = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
+        const cfg = state.voiceCfg;
+
+        // Stop any previous speech
+        try { ttsAudioEl.pause(); } catch (_) {}
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+
+        try {
+          if (cfg.provider === 'elevenlabs' && cfg.elApiKey && cfg.elVoiceId) {
+            $('orbStatusTitle').textContent = 'Generating voice...';
+            await speakViaElevenLabs(cleanText, moodObj);
+            return;
+          }
+          if (cfg.provider === 'fishaudio' && cfg.fishApiKey && cfg.fishRefId) {
+            $('orbStatusTitle').textContent = 'Generating voice...';
+            await speakViaFishAudio(cleanText);
+            return;
+          }
+          if (cfg.provider === 'custom' && cfg.customTtsUrl) {
+            $('orbStatusTitle').textContent = 'Generating voice...';
+            await speakViaCustomGpu(cleanText);
+            return;
+          }
+        } catch (err) {
+          console.error('Cloned voice API error:', err);
+          showToast(err.message || 'Voice API error — using Browser TTS');
+          $('orbStatusTitle').textContent = `Hi, I'm ${cfg.jamoPersonaName || 'Jamo'}`;
+        }
+
+        speakViaBrowserTts(cleanText, moodObj);
+      }
+
+      $('testClonedVoiceBtn').addEventListener('click', () => {
+        saveVoiceConfigFromForm(false);
+        const moodObj = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
+        showToast(`Testing voice in ${moodObj.label} mood...`);
+        speakReply(moodObj.testMl);
+      });
+
+      // ============================================================
+      // 14. ASSISTANT CONVERSATION + GEMINI AI + VOICE RECOGNITION
       // ============================================================
       function addChatMessage(sender, text) {
         const box = $('chatMessages');
         const div = document.createElement('div');
         div.className = 'chat-msg ' + sender;
-        const label = sender === 'user' ? state.speakerName : 'Jamo';
+        const moodObj = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
+        const label = sender === 'user'
+          ? state.speakerName
+          : `${state.voiceCfg.jamoPersonaName || 'Jamo'} · ${moodObj.label}`;
         div.innerHTML = `<div class="chat-msg-meta">${escapeHtml(label)}</div><div>${escapeHtml(text)}</div>`;
         box.appendChild(div);
         box.scrollTop = box.scrollHeight;
@@ -3648,34 +4106,9 @@
           `<option value="${escapeHtml(v.voiceURI)}" ${v.voiceURI === saved ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`
         ).join('');
       }
-
       if ('speechSynthesis' in window) {
         window.speechSynthesis.onvoiceschanged = populateVoices;
         populateVoices();
-      }
-
-      function speakReply(text) {
-        if (!('speechSynthesis' in window)) return;
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = /[\u0D00-\u0D7F]/.test(text) ? 'ml-IN' : state.lang;
-          const savedUri = localStorage.getItem('jamo_voice_uri');
-          if (savedUri) {
-            const match = window.speechSynthesis.getVoices().find((v) => v.voiceURI === savedUri);
-            if (match) utter.voice = match;
-          }
-          utter.rate = 1.0;
-          utter.onstart = () => {
-            $('voiceOrbBtn').classList.add('speaking');
-            $('orbStatusTitle').textContent = 'Jamo is speaking...';
-          };
-          utter.onend = () => {
-            $('voiceOrbBtn').classList.remove('speaking');
-            $('orbStatusTitle').textContent = 'Hi, I\'m Jamo';
-          };
-          window.speechSynthesis.speak(utter);
-        } catch (_) {}
       }
 
       function setListeningUI(active) {
@@ -3684,7 +4117,7 @@
         $('topbarMicBtn').classList.toggle('active', active);
         $('sidebarStatusDot').classList.toggle('listening', active);
         $('sidebarStatusText').textContent = active ? 'Listening...' : 'Speaker Ready';
-        $('orbStatusTitle').textContent = active ? 'Listening...' : 'Hi, I\'m Jamo';
+        $('orbStatusTitle').textContent = active ? 'Listening...' : `Hi, I'm ${state.voiceCfg.jamoPersonaName || 'Jamo'}`;
       }
 
       function startVoiceRecognition() {
@@ -3698,7 +4131,6 @@
           setListeningUI(false);
           return;
         }
-
         try {
           recognition = new SpeechRec();
           recognition.lang = state.lang;
@@ -3718,16 +4150,12 @@
               else interimText += event.results[i][0].transcript;
             }
             if (interimText) $('orbStatusSub').textContent = '"' + interimText + '"';
-            if (finalText.trim()) {
-              processCommand(finalText.trim());
-            }
+            if (finalText.trim()) processCommand(finalText.trim());
           };
 
           recognition.onerror = (e) => {
             setListeningUI(false);
-            if (e.error === 'not-allowed') {
-              showToast('Please allow Microphone permission in browser settings');
-            }
+            if (e.error === 'not-allowed') showToast('Please allow Microphone permission in browser settings');
           };
 
           recognition.onend = () => {
@@ -3746,42 +4174,77 @@
         }
       }
 
+      function buildMoodReply(action, extra, isMl) {
+        const n = state.vpLock ? state.speakerName : '';
+        const mood = state.jamoMood;
+        if (action === 'play') {
+          if (isMl) {
+            if (mood === 'romantic') return `${n ? n + ', ' : ''}നിനക്ക് വേണ്ടി ${extra} ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു.`;
+            if (mood === 'playful') return `ദാ പിടിച്ചോ! ${extra} ഇപ്പോൾ പ്ലേ ആക്കിയിട്ടുണ്ട്.`;
+            if (mood === 'calm') return `ശാന്തമായി കേൾക്കൂ, ${extra} പ്ലേ ചെയ്യുന്നു.`;
+            return `${extra} ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു.`;
+          }
+          if (mood === 'romantic') return `Playing ${extra} just for you${n ? ', ' + n : ''}.`;
+          return `Now playing ${extra}.`;
+        }
+        if (action === 'next') {
+          return isMl
+            ? (mood === 'romantic' ? `ശരി ${n}, നിനക്ക് വേണ്ടി അടുത്ത പാട്ട് മാറ്റാം: ${extra}.` : `അടുത്ത പാട്ടിലേക്ക് മാറ്റി: ${extra}.`)
+            : `Skipping to ${extra}.`;
+        }
+        if (action === 'pause') {
+          return isMl
+            ? (mood === 'romantic' ? `ശരി ${n}, മ്യൂസിക് ഇപ്പോൾ നിർത്തി വെച്ചു.` : 'മ്യൂസിക് പോസ് ചെയ്തു.')
+            : 'Music paused.';
+        }
+        return '';
+      }
+
       async function processCommand(rawText) {
         const text = rawText.trim();
         if (!text) return;
 
-        // If user pasted a YouTube link in top bar, handle immediately!
-        if (extractYouTubeId(text)) {
-          addYouTubeTrack(text);
-          return;
-        }
+        if (extractYouTubeId(text)) { addYouTubeTrack(text); return; }
 
         addChatMessage('user', text);
         const lower = text.toLowerCase();
         const isMl = /[\u0D00-\u0D7F]/.test(text);
-        const ownerPrefix = state.voiceprint && state.vpLock ? `${state.speakerName}, ` : '';
+
+        // Allow changing mood by voice!
+        if (/(romantic mood|റൊമാന്റിക്)/.test(lower)) {
+          setJamoMood('romantic', true);
+          const r = isMl ? `ശരി ${state.speakerName}, ഇനി ഞാൻ നിന്റെ റൊമാന്റിക് മൂഡിൽ തന്നെ സംസാരിക്കാം.` : `Switching to Romantic mood for you, ${state.speakerName}.`;
+          addChatMessage('jamo', r); $('orbStatusSub').textContent = r; speakReply(r); return;
+        }
+        if (/(caring mood|കെയറിംഗ്)/.test(lower)) {
+          setJamoMood('caring', true);
+          const r = isMl ? `ഞാൻ എപ്പോഴും നിന്റെ കൂടെയുണ്ട് ${state.speakerName}. കെയറിംഗ് മൂഡ് ഓൺ ആക്കി.` : `Caring mood is on, ${state.speakerName}.`;
+          addChatMessage('jamo', r); $('orbStatusSub').textContent = r; speakReply(r); return;
+        }
+        if (/(playful mood|പ്ലേഫുൾ)/.test(lower)) {
+          setJamoMood('playful', true);
+          const r = isMl ? `ഓക്കെ! ഇനി കുറച്ച് തമാശയൊക്കെ ആകാം!` : `Playful mood activated!`;
+          addChatMessage('jamo', r); $('orbStatusSub').textContent = r; speakReply(r); return;
+        }
 
         let reply = '';
 
         if (/(next|skip|മാറ്റ|അടുത്ത)/.test(lower)) {
           nextTrack();
-          const t = currentTrack();
-          reply = isMl ? `${ownerPrefix}അടുത്ത പാട്ടിലേക്ക് മാറ്റി: ${t.title}.` : `${ownerPrefix}Skipping to ${t.title}.`;
+          reply = buildMoodReply('next', currentTrack().title, isMl);
         } else if (/(previous|back|മുൻപത്തെ)/.test(lower)) {
           prevTrack();
-          const t = currentTrack();
-          reply = isMl ? `മുൻപത്തെ പാട്ട് പ്ലേ ചെയ്യുന്നു: ${t.title}.` : `Playing previous track, ${t.title}.`;
+          reply = isMl ? `മുൻപത്തെ പാട്ട് പ്ലേ ചെയ്യുന്നു: ${currentTrack().title}.` : `Playing previous track, ${currentTrack().title}.`;
         } else if (/(pause|stop|നിർത്ത|സ്റ്റോപ്പ്)/.test(lower)) {
           if (state.isPlaying) togglePlayPause();
-          reply = isMl ? 'മ്യൂസിക് പോസ് ചെയ്തു.' : 'Music paused.';
+          reply = buildMoodReply('pause', '', isMl);
         } else if (/(play|resume|പാട്ട്|പ്ലേ|സോംഗ്)/.test(lower)) {
           const matchIdx = state.tracks.findIndex((tr) =>
             lower.includes(tr.title.toLowerCase()) || lower.includes(tr.mood.toLowerCase())
           );
           if (matchIdx >= 0) playTrackAt(matchIdx);
           else if (!state.isPlaying) togglePlayPause();
-          const t = currentTrack();
-          reply = isMl ? `${t.title} ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു.` : `Now playing ${t.title} by ${t.artist}.`;
+          reply = buildMoodReply('play', currentTrack().title, isMl);
         } else if (/(volume up|louder|ശബ്ദം കൂട്ട)/.test(lower)) {
           setVolume(state.volume + 0.15);
           reply = isMl ? `വോളിയം ${Math.round(state.volume * 100)}% ആക്കി.` : `Volume raised to ${Math.round(state.volume * 100)} percent.`;
@@ -3796,9 +4259,6 @@
         } else if (/(time|സമയം)/.test(lower)) {
           const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           reply = isMl ? `ഇപ്പോൾ സമയം ${nowStr} ആണ്.` : `The current time is ${nowStr}.`;
-        } else if (/(date|today|തീയതി|ദിവസം)/.test(lower)) {
-          const dateStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', month: 'long', day: 'numeric' });
-          reply = isMl ? `ഇന്ന് ${dateStr} ആണ്.` : `Today is ${dateStr}.`;
         } else if (/(standby|clock mode|display mode|ക്ലോക്ക്)/.test(lower)) {
           openStandby();
           reply = isMl ? 'സ്മാർട്ട് ഡിസ്പ്ലേ മോഡ് ഓണാക്കി.' : 'Opening Smart Display mode.';
@@ -3806,9 +4266,10 @@
           $('orbStatusSub').textContent = 'Thinking...';
           reply = await queryGemini(text);
         } else {
+          const m = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
           reply = isMl
-            ? `${ownerPrefix}ഞാൻ കേട്ടു! മ്യൂസിക് പ്ലേ/പോസ് ചെയ്യാനോ, പാട്ട് മാറ്റാനോ, ടൈമർ സെറ്റ് ചെയ്യാനോ പറയാം. കൂടുതൽ എഐ മറുപടികൾക്ക് Settings-ൽ Gemini API Key ചേർക്കാവുന്നതാണ്.`
-            : `${ownerPrefix}Got it! You can ask me to play or pause music, skip tracks, adjust volume, set timers, or add a Gemini API key in Settings for full AI conversations.`;
+            ? `${state.speakerName}, ഞാൻ കേട്ടു! (${m.mlLabel} മൂഡ്). എന്ത് ചോദിച്ചാലും സംസാരിക്കാൻ Settings-ൽ ഫ്രീ Gemini API Key കൂടി ചേർത്താൽ മതി.`
+            : `${state.speakerName}, I heard you! Add your free Gemini API Key in Settings for full ${m.label} conversations.`;
         }
 
         addChatMessage('jamo', reply);
@@ -3818,27 +4279,37 @@
 
       async function queryGemini(prompt) {
         try {
+          const moodObj = MOOD_PROFILES[state.jamoMood] || MOOD_PROFILES.romantic;
+          const persona = state.voiceCfg.jamoPersonaName || 'Jamo';
+          const sysPrompt = `Your name is ${persona}. You are talking to ${state.speakerName}. ${moodObj.prompt} Never use bullet points, emojis, or markdown asterisks because your reply will be spoken out loud.`;
+
+          state.chatHistory.push({ role: 'user', parts: [{ text: prompt }] });
+          if (state.chatHistory.length > 10) state.chatHistory = state.chatHistory.slice(-10);
+
           const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `You are Jamo, a concise, friendly smart speaker assistant for ${state.speakerName}. Reply naturally in the same language (Malayalam or English) in 1-2 short spoken sentences: ${prompt}` }] }]
+              systemInstruction: { parts: [{ text: sysPrompt }] },
+              contents: state.chatHistory
             })
           });
           const data = await res.json();
           const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          return out ? out.trim() : 'I could not reach Gemini right now. Please check your API key in Settings.';
+          if (out) {
+            const clean = out.replace(/[*_#`]/g, '').trim();
+            state.chatHistory.push({ role: 'model', parts: [{ text: clean }] });
+            return clean;
+          }
+          return 'Gemini API key error. Please check your key in Settings.';
         } catch (_) {
           return 'Network error while reaching Gemini. Try again shortly.';
         }
       }
 
       $('voiceOrbBtn').addEventListener('click', startVoiceRecognition);
-      $('topbarMicBtn').addEventListener('click', () => {
-        switchView('assistant');
-        startVoiceRecognition();
-      });
+      $('topbarMicBtn').addEventListener('click', () => { switchView('assistant'); startVoiceRecognition(); });
       $('standbyMicBtn').addEventListener('click', () => {
         $('standbyOverlay').classList.remove('active');
         switchView('assistant');
@@ -3858,12 +4329,8 @@
         const val = $('quickAskInput').value.trim();
         if (!val) return;
         $('quickAskInput').value = '';
-        if (extractYouTubeId(val)) {
-          addYouTubeTrack(val);
-        } else {
-          switchView('assistant');
-          processCommand(val);
-        }
+        if (extractYouTubeId(val)) addYouTubeTrack(val);
+        else { switchView('assistant'); processCommand(val); }
       });
 
       document.querySelectorAll('.cmd-chip').forEach((chip) => {
@@ -3871,7 +4338,7 @@
       });
 
       // ============================================================
-      // 13. SMART SPEAKER TIMER
+      // 15. SMART SPEAKER TIMER
       // ============================================================
       function startTimer(seconds) {
         clearInterval(state.timerInterval);
@@ -3887,7 +4354,7 @@
             clearInterval(state.timerInterval);
             $('timerBanner').classList.remove('visible');
             showToast('Timer Complete!');
-            speakReply(`${state.speakerName}, your timer is complete.`);
+            speakReply(`${state.speakerName}, നിങ്ങളുടെ ടൈമർ പൂർത്തിയായി.`);
           }
         }, 1000);
       }
@@ -3906,7 +4373,7 @@
       });
 
       // ============================================================
-      // 14. VOICEPRINT ENROLLMENT (RECORD OR UPLOAD + WAVEFORM)
+      // 16. VOICEPRINT ENROLLMENT (OWNER RECOGNITION)
       // ============================================================
       function drawVpWaveform(peaks) {
         const canvas = $('vpCanvas');
@@ -3927,7 +4394,8 @@
           const y = (h - bh) / 2;
           ctx.fillStyle = peaks ? '#A855F7' : 'rgba(255,255,255,0.16)';
           ctx.beginPath();
-          ctx.roundRect ? ctx.roundRect(x, y, bw, bh, 3) : ctx.rect(x, y, bw, bh);
+          if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, 3);
+          else ctx.rect(x, y, bw, bh);
           ctx.fill();
         }
       }
@@ -3947,7 +4415,7 @@
         } else {
           badge.className = 'vp-badge empty';
           $('vpStatusLabel').textContent = 'Voiceprint Not Enrolled';
-          $('vpMetaText').textContent = 'Record a 4-second voice sample or upload an audio clip so Jamo recognizes your voice.';
+          $('vpMetaText').textContent = 'Record a 4-second sample of YOUR voice so Jamo recognizes you.';
           $('playVpBtn').style.display = 'none';
           $('deleteVpBtn').style.display = 'none';
           $('sidebarVpText').textContent = 'Voiceprint: Not set';
@@ -3964,9 +4432,7 @@
         for (let i = 0; i < bars; i++) {
           let sum = 0;
           const start = i * blockSize;
-          for (let j = 0; j < blockSize && start + j < ch.length; j++) {
-            sum += Math.abs(ch[start + j]);
-          }
+          for (let j = 0; j < blockSize && start + j < ch.length; j++) sum += Math.abs(ch[start + j]);
           peaks.push(Math.min(1, (sum / blockSize) * 4.2 + 0.08));
         }
         return peaks;
@@ -3988,14 +4454,13 @@
           localStorage.setItem('jamo_voiceprint', JSON.stringify(vp));
         }
         renderVoiceprintUI();
-        showToast('Voiceprint saved successfully!');
+        showToast('Your Voiceprint saved!');
       }
 
-      // Live 4-Second Voiceprint Recording
       $('recordVpBtn').addEventListener('click', async () => {
         if (vpRecording) return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast('Mic recording not supported here — use Upload Voice Sample');
+          showToast('Mic recording not supported here — use Upload Sample');
           return;
         }
         try {
@@ -4005,7 +4470,6 @@
           const chunks = [];
           vpRecorder = new MediaRecorder(stream);
 
-          // Live waveform animation while recording
           initAudioGraph();
           const micSrc = audioCtx.createMediaStreamSource(stream);
           const tempAnalyser = audioCtx.createAnalyser();
@@ -4017,22 +4481,17 @@
           const animId = setInterval(() => {
             tempAnalyser.getByteTimeDomainData(liveData);
             let maxAmp = 0;
-            for (let i = 0; i < liveData.length; i++) {
-              maxAmp = Math.max(maxAmp, Math.abs((liveData[i] - 128) / 128));
-            }
+            for (let i = 0; i < liveData.length; i++) maxAmp = Math.max(maxAmp, Math.abs((liveData[i] - 128) / 128));
             capturedPeaks.push(Math.min(1, maxAmp * 2.8 + 0.1));
             drawVpWaveform(capturedPeaks.slice(-64));
           }, 60);
 
-          vpRecorder.ondataavailable = (ev) => {
-            if (ev.data.size > 0) chunks.push(ev.data);
-          };
-
+          vpRecorder.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
           vpRecorder.onstop = () => {
             clearInterval(animId);
             stream.getTracks().forEach((tr) => tr.stop());
             vpRecording = false;
-            $('recordVpText').textContent = 'Record Voice (4s)';
+            $('recordVpText').textContent = 'Record My Voice (4s)';
 
             const blob = new Blob(chunks, { type: vpRecorder.mimeType || 'audio/webm' });
             const reader = new FileReader();
@@ -4044,17 +4503,14 @@
           };
 
           vpRecorder.start();
-          setTimeout(() => {
-            if (vpRecorder && vpRecorder.state === 'recording') vpRecorder.stop();
-          }, 4000);
+          setTimeout(() => { if (vpRecorder && vpRecorder.state === 'recording') vpRecorder.stop(); }, 4000);
         } catch (_) {
           vpRecording = false;
-          $('recordVpText').textContent = 'Record Voice (4s)';
+          $('recordVpText').textContent = 'Record My Voice (4s)';
           showToast('Microphone permission denied');
         }
       });
 
-      // Upload Voice Sample File
       $('uploadVpBtn').addEventListener('click', () => $('uploadVpInput').click());
       $('uploadVpInput').addEventListener('change', async (e) => {
         const file = e.target.files && e.target.files[0];
@@ -4064,10 +4520,7 @@
           initAudioGraph();
           let peaks = Array.from({ length: 64 }, (_, i) => 0.25 + 0.55 * Math.abs(Math.sin(i * 0.3)));
           if (audioCtx) {
-            try {
-              const decoded = await audioCtx.decodeAudioData(arrayBuf.slice(0));
-              peaks = extractPeaksFromBuffer(decoded);
-            } catch (_) {}
+            try { peaks = extractPeaksFromBuffer(await audioCtx.decodeAudioData(arrayBuf.slice(0))); } catch (_) {}
           }
           const reader = new FileReader();
           reader.onloadend = () => saveVoiceprintData(reader.result, peaks, 'Uploaded File');
@@ -4082,7 +4535,7 @@
         if (!state.voiceprint || !state.voiceprint.audioDataUrl) return;
         if (vpAudioPlayer) vpAudioPlayer.pause();
         vpAudioPlayer = new Audio(state.voiceprint.audioDataUrl);
-        vpAudioPlayer.play().catch(() => showToast('Unable to play voice sample'));
+        vpAudioPlayer.play().catch(() => showToast('Unable to play sample'));
       });
 
       $('deleteVpBtn').addEventListener('click', () => {
@@ -4104,7 +4557,7 @@
       });
 
       // ============================================================
-      // 15. SETTINGS CONTROLS (WAKE LOCK, LANG, EQ, DISPLAY)
+      // 17. OTHER SETTINGS CONTROLS
       // ============================================================
       $('wakeLockToggle').addEventListener('change', async (e) => {
         if (e.target.checked) {
@@ -4122,10 +4575,7 @@
             showToast('Wake Lock unsupported on this browser');
           }
         } else {
-          if (state.wakeLockSentinel) {
-            state.wakeLockSentinel.release().catch(() => {});
-            state.wakeLockSentinel = null;
-          }
+          if (state.wakeLockSentinel) { state.wakeLockSentinel.release().catch(() => {}); state.wakeLockSentinel = null; }
           $('wakeLockState').textContent = 'Standard';
           showToast('Screen Wake Lock disabled');
         }
@@ -4145,14 +4595,14 @@
 
       $('voiceSelect').addEventListener('change', (e) => {
         localStorage.setItem('jamo_voice_uri', e.target.value);
-        showToast('Speaker voice updated');
+        showToast('Browser voice updated');
       });
 
       $('geminiKeyInput').value = state.geminiKey;
       $('saveKeyBtn').addEventListener('click', () => {
         state.geminiKey = $('geminiKeyInput').value.trim();
         localStorage.setItem('jamo_gemini_key', state.geminiKey);
-        showToast(state.geminiKey ? 'Gemini API Key saved locally' : 'Gemini API Key cleared');
+        showToast(state.geminiKey ? 'Gemini API Key saved locally!' : 'Gemini API Key cleared');
       });
 
       $('vpLockToggle').checked = state.vpLock;
@@ -4163,8 +4613,7 @@
 
       $('eqPills').addEventListener('click', (e) => {
         const pill = e.target.closest('.eq-pill');
-        if (!pill) return;
-        applyEqPreset(pill.dataset.eq, true);
+        if (pill) applyEqPreset(pill.dataset.eq, true);
       });
 
       $('ambientToggle').checked = state.ambientEnabled;
@@ -4184,15 +4633,14 @@
       });
 
       // ============================================================
-      // 16. LIVE CLOCK & GREETING + SERVICE WORKER
+      // 18. CLOCK, GREETING & INIT
       // ============================================================
       function updateClockAndGreeting() {
         const now = new Date();
         const hr = now.getHours();
         const greet = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
         $('greetingTitle').textContent = `${greet}, ${state.speakerName}`;
-        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        $('headerClock').textContent = timeStr;
+        $('headerClock').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         $('standbyTime').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
         $('standbyDate').textContent = now.toLocaleDateString('en-IN', { weekday: 'long', month: 'long', day: 'numeric' });
       }
@@ -4200,13 +4648,13 @@
       updateClockAndGreeting();
       setInterval(updateClockAndGreeting, 15000);
 
-      // Register Service Worker cleanly
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
-      // Initial Hydrate
       $('speakerNameInput').value = state.speakerName;
+      setJamoMood(state.jamoMood, false);
+      hydrateVoiceSettingsForm();
       updateDynamicTheme(currentTrack());
       renderAllTrackUI();
       renderVoiceprintUI();
